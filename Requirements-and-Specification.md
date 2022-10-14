@@ -25,7 +25,7 @@
 
 *Cago* provides highly useful information to people who want to visit cafes. *Cago* will inform the crowdedness of each cafe and reviews of menu by menu, serve as a window to connect between people, and finally provide a new experience in using cafes.
 
-Using *Cago Admin* which is a client built only for the cafe managers, they can make use of *Cago*. They can post articles on the cafe board through *Cago Admin* and check the responses of the customers. Hence it can be used as a 2-way communication window between a cafe and the customers, which was traditionally achieved through social media services e.g. *Instagram*.
+*Cago Admin* is a client built for the cafe managers. One can provide useful information on *Cago Admin* dashboard, or post articles on the board and check the responses from the customers. Hence, *Cago* can be used as a 2-way communication window between a cafe and the customers, which was traditionally achieved through social media services e.g. *Instagram*.
 
 ## Customer
 
