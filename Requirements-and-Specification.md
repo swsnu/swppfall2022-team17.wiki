@@ -560,17 +560,18 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 | **Sprint** | **Feature** |
 | --- | --- |
-| Sprint 2 | [1.1. Sign In](#1-1-sign-in) <br> [1.2. Sign Up](#1-2-sign-up) <br> [1.3. Suggested Cafe on a map and the Suggestion Criteria Wheel](#1-3-suggested-cafe-on-a-map-and-the-suggestion-criteria-wheel) <br> [2.1. Sign In (*Cago Admin*)](#2-1-sign-in)<br> [2.2. Sign Up (*Cago Admin*)](#2-2-sign-up) <br> [2.3. Cafe Open/Closed Toggle Switch](#2-3-cafe-openclosed-toggle-switch) |
-| Sprint 3 | [1.4. Cafe Detail View](#1-4-cafe-detail-view) <br> [1.5. Cafe Information Tab](#1-5-cafe-information-tab) <br> [2.4. Cafe Management Dashboard](#2-4-cafe-management-dashboard) <br> [2.5. Show the Preview of Cafe Information](#2-5-show-the-preview-of-cafe-information) <br> [2.6. Edit Cafe Introduction](#2-6-edit-cafe-introduction) <br> [2.7. Edit Business Information](#2-7-edit-business-information) | 
-| Sprint 4 | [1.6. Cafe Review Tab](#1-6-cafe-review-tab) <br> [1.7. Cafe Menu Tab](#1-7-cafe-menu-tab) <br> [2.8. Show the Entire Reviews](#2-8-show-the-entire-reviews) <br> [2.11. Display Entire Menu & Sold-out Toggle Switch](#2-11-display-entire-menu--sold-out-toggle-switch) <br> [2.12. Add a Menu](#2-12-add-a-menu)| 
-| Sprint 5 | [1.8. Cafe Board Tab](#1-8-cafe-board-tab) <br> [2.9. Show Cafe Board Page and Edit Cafe Announcements](#2-9-show-cafe-board-page-and-edit-cafe-announcements) <br> [2.10. Leave a Comment to Announcements](#2-10-Leave-a-Comment-to-Announcements)|
+| Sprint 2 | [1.1. Sign In](#1-1-sign-in)<br>[1.2. Sign Up](#1-2-sign-up)<br>[1.3. Suggested Cafe on a map and the Suggestion Criteria Wheel](#1-3-suggested-cafe-on-a-map-and-the-suggestion-criteria-wheel)<br>[2.1. Sign In (*Cago Admin*)](#2-1-sign-in)<br>[2.2. Sign Up (*Cago Admin*)](#2-2-sign-up)<br>[2.3. Cafe Open/Closed Toggle Switch](#2-3-cafe-openclosed-toggle-switch) |
+| Sprint 3 | [1.4. Cafe Detail View](#1-4-cafe-detail-view)<br>[1.5. Cafe Information Tab](#1-5-cafe-information-tab)<br>[2.4. Cafe Management Dashboard](#2-4-cafe-management-dashboard)<br>[2.5. Show the Preview of Cafe Information](#2-5-show-the-preview-of-cafe-information)<br>[2.6. Edit Cafe Introduction](#2-6-edit-cafe-introduction)<br>[2.7. Edit Business Information](#2-7-edit-business-information) | 
+| Sprint 4 | [1.6. Cafe Review Tab](#1-6-cafe-review-tab)<br>[1.7. Cafe Menu Tab](#1-7-cafe-menu-tab)<br>[2.8. Show the Entire Reviews](#2-8-show-the-entire-reviews)<br>[2.11. Display Entire Menu & Sold-out Toggle Switch](#2-11-display-entire-menu--sold-out-toggle-switch)<br>[2.12. Add a Menu](#2-12-add-a-menu)| 
+| Sprint 5 | [1.8. Cafe Board Tab](#1-8-cafe-board-tab)<br>[2.9. Show Cafe Board Page and Edit Cafe Announcements](#2-9-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.10. Leave a Comment to Announcements](#2-10-Leave-a-Comment-to-Announcements)|
 
 ## User Interface Requirements
 
 ### *Cago*
 
-<img width="4698" alt="rs-ui-cago" src="https://user-images.githubusercontent.com/50629718/195967243-572cd231-bf8c-4dad-b4b8-098254523104.png">
+<img width="4695" alt="rs-ui-cago" src="https://user-images.githubusercontent.com/50629718/195968974-5c13c6cc-d46f-4cb0-b5dc-ecbaa75e3a7d.png">
+
 
 ### *Cago Admin*
 
-<img width="3762" alt="rs-ui-cago-admin" src="https://user-images.githubusercontent.com/50629718/195967534-3988d5f8-7b0d-4a22-af2e-3de74aaa0d3a.png">
+<img width="3751" alt="rs-ui-cago-admin" src="https://user-images.githubusercontent.com/50629718/195968977-07749bc2-d735-47c8-b37a-767e5f0e9814.png">
