@@ -49,7 +49,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 ## User Stories
 
-### 1. Cago (client for the customers)
+### 1. *Cago*
 
 #### 1. 1. Sign In
 
@@ -260,7 +260,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 4.  - If the comment content textarea is empty, the 'Confirm' button should be disabled
 
 
-### 2. Cago Admin
+### 2. *Cago Admin*
 
 #### 2. 1. Sign In
 
@@ -567,4 +567,10 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 ## User Interface Requirements
 
-### For Sprint 2
+### *Cago*
+
+<img width="4698" alt="rs-ui-cago" src="https://user-images.githubusercontent.com/50629718/195967243-572cd231-bf8c-4dad-b4b8-098254523104.png">
+
+### *Cago Admin*
+
+<img width="3762" alt="rs-ui-cago-admin" src="https://user-images.githubusercontent.com/50629718/195967534-3988d5f8-7b0d-4a22-af2e-3de74aaa0d3a.png">
