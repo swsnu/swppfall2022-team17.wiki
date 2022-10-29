@@ -11,50 +11,100 @@
 
 ### Cloud Network Architecture
 
-<!-- <사진> -->
-
+![Cloud Network Architecture drawio](https://user-images.githubusercontent.com/99789966/198813261-8bd10d9c-2a28-42d0-b376-13af9a7afaf6.png)
 *Cago* is deployed on the cloud service AWS. We separate public subnets and private subnets so the web services placed in the private subnets cannot be directly accessed by the Internet. Instead we set up a load balancer on the public subnets, where Internet gateway is located, so it can route each services i.e. React and Django applic   ations by specific path or subdomain. The deployment is just simply upstreaming a new Docker image to ECR (Elastic Container Registry), then our ECS (Elastic Contaiener Service) cluster instantiates Fargate services wich run our applications by running the Docker image as a container.
 
 ### Application Architecture
 
-<!-- <사진> -->
-
+![Cago System Architecture drawio](https://user-images.githubusercontent.com/99789966/198813287-48358c7a-b9b0-4153-9af4-a5660d1caac2.png)
 The web server runs open-source React web framework Next.js, and the web application server runs Djagno application, which is served by Nginx HTTP server and Gunicorn WSGI. The database server (which is deployed by AWS RDS) runs PostgreSQL database. Here the frontend application isn't just a static file bundles, so API request to the web application server can be directly performed by the browser or the Next.js server.
 
 ## Design Details
 
 ### Frontend Pages and Components
 
-#### *Cago*
+#### *1. Cago*
+![cago-whole](https://user-images.githubusercontent.com/99789966/198814551-97f200fd-2395-4f8c-86be-12aa41d9b034.png)
+
+
 
 #####  Authentication and Profile Creation
-sign in sign up profile 생성 jpg 넣기 
-<!-- 사진 -->
+
+![real-cago-auth](https://user-images.githubusercontent.com/99789966/198814013-a5d95734-f459-4754-952f-981bedd27764.png)
+
+
 
 #####  Cafe features overview
-지도 있는 main, info, menu, review, board 5개 페이지의 overview 캡처 화면
+<img width="3751" alt="rs-ui-cago-cafe-overview" src="https://user-images.githubusercontent.com/99789966/198812545-3bba2b12-839b-4d79-a6da-2deb983700cc.png">
 
-#####  Cafes - main
-The page which 
-If the user clicks certain cafe marker on the map, 
+
+#####  Cafes -  main
+<img width="3751" alt="rs-ui-cago-cafes-main" src="https://user-images.githubusercontent.com/99789966/198812634-87b315ac-606a-4966-92b5-817513e869b9.png">
+
 
 #####  Cafes - info
+<img width="2000" alt="rs-ui-cago-cafes-info" src="https://user-images.githubusercontent.com/99789966/198812700-122c9d9c-1083-43be-b6c5-6d0978021a08.png">
+
 
 #####  Cafes - menu
+<img width="2000" alt="rs-ui-cago-cafes-menu" src="https://user-images.githubusercontent.com/99789966/198812721-15f816e5-e5d8-441b-b6f5-3f19923d9b17.png">
 
-#####  Cafes - review
 
-#####  Cafes - board
+#####  Cafes - reviews
+<img width="3751" alt="rs-ui-cago-cafe-reviews" src="https://user-images.githubusercontent.com/99789966/198812749-98ec222d-4386-4813-8af5-c45d3a4a8951.png">  
 
-#### *Cago Admin*
 
-##### Authentication
 
-<!-- 사진 -->
+##### Cafes - Notice board
+<img width="3751" alt="rs-ui-cago-cafes-board" src="https://user-images.githubusercontent.com/99789966/198812769-9c54b580-aa2f-4ae2-834b-47653c7f7fe6.png">  
+  
+
+
+
+#### *2. Cago Admin*
+![admin-whole](https://user-images.githubusercontent.com/99789966/198814541-8176c7b4-3f92-49f6-93a1-55516ba95044.png)
+
+##### Cago Admin Authentication
+![real-admin-auth](https://user-images.githubusercontent.com/99789966/198813986-1efc1870-982b-450b-89ab-64e355feb199.png)
+#
+
+##### Dashboard
+![dashboard-info](https://user-images.githubusercontent.com/99789966/198813765-edbc35a7-8182-4839-a2f0-a3dfee8a1291.png)
+#
+
+##### Cago Admin features overview
+![admin-feat-overview](https://user-images.githubusercontent.com/99789966/198814259-7729a52e-ac17-477c-b82e-3f9bc0adb678.png)
+
+#
+
+##### Admin - Pictures
+![admin-pic](https://user-images.githubusercontent.com/99789966/198814213-1599faf0-5471-42ee-9e6a-03e1d31586f8.png)
+
+#
+
+##### Admin - Edit info
+![admin-info](https://user-images.githubusercontent.com/99789966/198814224-f51804f9-af12-4cbc-8793-8ccbeecced0d.png)
+
+#
+
+##### Admin - Edit menu
+![admin-menu](https://user-images.githubusercontent.com/99789966/198814226-17496fbc-3262-448b-9f02-92240d15de87.png)
+
+#
+
+##### Admin - Edit notice board
+![admin-board](https://user-images.githubusercontent.com/99789966/198814222-47ba7139-a1d1-45e2-919f-74381dba4d7e.png)
+
+#
+
+##### Admin - Check reviews
+![admin-review](https://user-images.githubusercontent.com/99789966/198814422-dc659fc8-606a-47aa-b42f-fe1b9d823ff1.png)
+
+#
 
 ### Entity Relationship Diagram
+![erdiagram](https://user-images.githubusercontent.com/99789966/198814375-4185a8d9-cb09-42bb-a34f-b00c0ea686c6.png)
 
-<!-- <사진> (조교님이 추천해주신 dbdiagram.io 좋아보입니다) -->
 
 ### Backend API
 
@@ -63,15 +113,36 @@ If the user clicks certain cafe marker on the map,
 | User | POST | /signin/ | Sign in |
 |  | POST | /signup/ | Sign up |
 |  | GET | /logout/ | Log out |
-| Profile | POST | /profile/ | Create customer profile |
+| CustomerProfile | POST | /profile/ | Create customer profile |
+| ManagerProfile | POST | /admin/manager/ | Create manager profile |
 | Cafe | GET | /cafe/ | Get cafe list |
+|  | GET | /cafe/:cafe_id/ | Get cafe details |
 |  | GET | /cafe/:cafe_id/info/ | Get cafe information |
-| Cafe, Menu | GET | /cafe/:cafe_id/ | Get cafe details |
+|  | POST | /admin/cafe/ | Create cafe |
+|  | PATCH | /admin/cafe/:cafe_id/ | Toggle open/close |
+|  | POST | /admin/picture/:cafe_id/ | Upload cafe pictures |
+|  | DELETE | /admin/picture/:cafe_id/ | Delete cafe pictures |
+|  | PATCH | /admin/info/:cafe_id/ | Edit cafe information |
+| Like | POST | /cafe/:cafe_id/like/ | Like cafe |
+|  | DELETE | /cafe/:cafe_id/like/ | Cancel like cafe |
 | Menu | GET | /cafe/:cafe_id/menu/ | Get cafe menu |
+|  | POST | /admin/menu/:cafe_id/ | Add cafe menu |
+|  | DELETE | /admin/menu/:cafe_id/:menu_id | DELETE cafe menu |
+|  | PATCH | /admin/menu/:cafe_id/:menu_id | Edit cafe menu |
+|  | PATCH | /admin/menu/:cafe_id/ | Configure cafe menu category |
+| Review | GET | /cafe/:cafe_id/review/ | Get cafe review |
+|  | POST | /cafe/:cafe_id/review/ | Add cafe review |
+|  | DELETE | /cafe/:cafe_id/review/:review_id | Delete cafe review |
+| BoardArticle | GET | /cafe/:cafe_id/board/ | Get cafe board article |
+|  | POST | /admin/board/:cafe_id/ | Post cafe board article |
+|  | DELETE | /admin/board/:cafe_id/:article_id | Delete cafe board article |
+|  | PATCH | /admin/board/:cafe_id/:article_id | Edit cafe board article |
+|  | GET | /cafe/:cafe_id/board/:article_id/ | Get article details |
+| BoardComment | POST | /cafe/:cafe_id/board/:article_id/ | Leave comment on article |
+|  | DELETE | /cafe/:cafe_id/board/:article_id/:comment_id | Edit comment |
+|  | PATCH | /cafe/:cafe_id/board/:article_id/:comment_id | Delete comment |
 
 
-| Cafe | GET | /cafes/?location={location} | List cafes placed near the location. |
-| CafeBoardArticle | GET | /cafes/{cafe_id}/board-articles/ | List board articles posted on the cafe |
 
 
 ## Implementation Plan
