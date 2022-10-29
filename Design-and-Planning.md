@@ -24,166 +24,108 @@ The web server runs open-source React web framework Next.js, and the web applica
 
 ### Frontend Pages and Components
 
-#### *1. Cago*  
-*Cago* service for cafe visitors who will be implicit cafe customers
-![cago-whole](https://user-images.githubusercontent.com/99789966/198814551-97f200fd-2395-4f8c-86be-12aa41d9b034.png)
+#### *Cago*
 
-# 
+![Cago-overview](https://user-images.githubusercontent.com/50629718/198822996-8e67d169-b99a-4007-9225-383f034c77da.png)
 
+#### *Cago Admin*
 
-#####  Authentication and Profile Creation
-
-![real-cago-auth](https://user-images.githubusercontent.com/99789966/198814013-a5d95734-f459-4754-952f-981bedd27764.png)
-
-#
-
-
-
-#####  *Cago* features overview  
-Overview of *Cago* functions after authentication check. 
-<img width="3751" alt="rs-ui-cago-cafe-overview" src="https://user-images.githubusercontent.com/99789966/198812545-3bba2b12-839b-4d79-a6da-2deb983700cc.png">
-
-
-# 
-
-
-
-#####  Cafes -  main
-<img width="3751" alt="rs-ui-cago-cafes-main" src="https://user-images.githubusercontent.com/99789966/198812634-87b315ac-606a-4966-92b5-817513e869b9.png">
-
-#  
-
-
-
-#####  Cafes - info
-<img width="2000" alt="rs-ui-cago-cafes-info" src="https://user-images.githubusercontent.com/99789966/198812700-122c9d9c-1083-43be-b6c5-6d0978021a08.png">
-
-# 
-
-
-
-#####  Cafes - menu
-<img width="2000" alt="rs-ui-cago-cafes-menu" src="https://user-images.githubusercontent.com/99789966/198812721-15f816e5-e5d8-441b-b6f5-3f19923d9b17.png">
-
-# 
-
-
-
-#####  Cafes - reviews
-<img width="3751" alt="rs-ui-cago-cafe-reviews" src="https://user-images.githubusercontent.com/99789966/198812749-98ec222d-4386-4813-8af5-c45d3a4a8951.png">
-
-
-
-# 
-
-
-##### Cafes - Notice board
-<img width="3751" alt="rs-ui-cago-cafes-board" src="https://user-images.githubusercontent.com/99789966/198812769-9c54b580-aa2f-4ae2-834b-47653c7f7fe6.png">  
-
-# 
-
-
-#### *2. Cago Admin*
-*Cago Admin* service for cafe managers.
-![admin-whole](https://user-images.githubusercontent.com/99789966/198814541-8176c7b4-3f92-49f6-93a1-55516ba95044.png)
-
-##### Cago Admin Authentication
-![real-admin-auth](https://user-images.githubusercontent.com/99789966/198813986-1efc1870-982b-450b-89ab-64e355feb199.png)
-#
-
-##### Dashboard
-![dashboard-info](https://user-images.githubusercontent.com/99789966/198813765-edbc35a7-8182-4839-a2f0-a3dfee8a1291.png)
-#
-
-##### Cago Admin features overview  
-Overview of admin functions after authentication check.
-![admin-feat-overview](https://user-images.githubusercontent.com/99789966/198814259-7729a52e-ac17-477c-b82e-3f9bc0adb678.png)
-
-#
-
-##### Admin - Pictures
-![admin-pic](https://user-images.githubusercontent.com/99789966/198814213-1599faf0-5471-42ee-9e6a-03e1d31586f8.png)
-
-#
-
-##### Admin - Edit info
-![admin-info](https://user-images.githubusercontent.com/99789966/198814224-f51804f9-af12-4cbc-8793-8ccbeecced0d.png)
-
-#
-
-##### Admin - Edit menu
-![admin-menu](https://user-images.githubusercontent.com/99789966/198814226-17496fbc-3262-448b-9f02-92240d15de87.png)
-
-#
-
-##### Admin - Edit notice board
-![admin-board](https://user-images.githubusercontent.com/99789966/198814222-47ba7139-a1d1-45e2-919f-74381dba4d7e.png)
-
-#
-
-##### Admin - Check reviews
-![admin-review](https://user-images.githubusercontent.com/99789966/198814422-dc659fc8-606a-47aa-b42f-fe1b9d823ff1.png)
-
-#
+![Admin-overview](https://user-images.githubusercontent.com/50629718/198822999-b090033d-dd41-422f-8939-f3ece9cf2b23.png)
 
 ### Entity Relationship Diagram
-![erdiagram](https://user-images.githubusercontent.com/99789966/198814375-4185a8d9-cb09-42bb-a34f-b00c0ea686c6.png)
+![Untitled](https://user-images.githubusercontent.com/50629718/198823007-2da2603a-19e3-43fb-937b-9e293294e1b3.png)
+
 
 
 ### Backend API
 
 | **Model** | **Method** | **Endpoint** | **Description** |
 | --- | --- | --- | --- |
-| User | POST | /signin/ | Sign in |
-|  | POST | /signup/ | Sign up |
-|  | GET | /logout/ | Log out |
-| CustomerProfile | POST | /profile/ | Create customer profile |
-| ManagerProfile | POST | /admin/manager/ | Create manager profile |
-| Cafe | GET | /cafe/ | Get cafe list |
-|  | GET | /cafe/:cafe_id/ | Get cafe details |
-|  | GET | /cafe/:cafe_id/info/ | Get cafe information |
-|  | POST | /admin/cafe/ | Create cafe |
-|  | PATCH | /admin/cafe/:cafe_id/ | Toggle open/close |
-|  | POST | /admin/picture/:cafe_id/ | Upload cafe pictures |
-|  | DELETE | /admin/picture/:cafe_id/ | Delete cafe pictures |
-|  | PATCH | /admin/info/:cafe_id/ | Edit cafe information |
-| Like | POST | /cafe/:cafe_id/like/ | Like cafe |
-|  | DELETE | /cafe/:cafe_id/like/ | Cancel like cafe |
-| Menu | GET | /cafe/:cafe_id/menu/ | Get cafe menu |
-|  | POST | /admin/menu/:cafe_id/ | Add cafe menu |
-|  | DELETE | /admin/menu/:cafe_id/:menu_id | DELETE cafe menu |
-|  | PATCH | /admin/menu/:cafe_id/:menu_id | Edit cafe menu |
-|  | PATCH | /admin/menu/:cafe_id/ | Configure cafe menu category |
-| Review | GET | /cafe/:cafe_id/review/ | Get cafe review |
-|  | POST | /cafe/:cafe_id/review/ | Add cafe review |
-|  | DELETE | /cafe/:cafe_id/review/:review_id | Delete cafe review |
-| BoardArticle | GET | /cafe/:cafe_id/board/ | Get cafe board article |
-|  | POST | /admin/board/:cafe_id/ | Post cafe board article |
-|  | DELETE | /admin/board/:cafe_id/:article_id | Delete cafe board article |
-|  | PATCH | /admin/board/:cafe_id/:article_id | Edit cafe board article |
-|  | GET | /cafe/:cafe_id/board/:article_id/ | Get article details |
-| BoardComment | POST | /cafe/:cafe_id/board/:article_id/ | Leave comment on article |
-|  | DELETE | /cafe/:cafe_id/board/:article_id/:comment_id | Edit comment |
-|  | PATCH | /cafe/:cafe_id/board/:article_id/:comment_id | Delete comment |  
+| User | POST | /auth/signin/ | Sign in |
+|  | POST | /auth/signup/ | Sign up |
+|  | GET | /auth/logout/ | Log out |
+| CustomerProfile | GET | /customer-profile/:profile_id | Retrieve customer profile |
+|  | GET | /customer-profile/?user_id | Retrieve customer profile of user |
+|  | POST | /customer-profile/ | Create customer profile |
+| ManagerProfile | GET | /manager-profiles/?cafe_id?user_id | List manager profiles by cafe or user |
+|  | GET | /manager-profiles/:profile_id/ | Retrieve manager profile|
+|  | POST | /manager-profiles/ | Create manager profile
+|  | DELETE | /manager-profiles/:profile_id/ | Delete manager profile
+| Cafe | GET | /cafes/?location?manager | List cafes filtered by location or manager |
+|  | GET | /cafes/:cafe_id/ | Retrieve cafe details |
+|  | POST | /cafes/ | Create cafe |
+|  | PUT | /cafes/:cafe_id/ | Update cafe |
+|  | PATCH | /cafes/:cafe_id/ | Partial update cafe |
+| CafeImage | GET | /images/?cafe_id | List cafe images of cafe |
+|  | POST | /images/ | Create cafe image |
+|  | PUT | /images/:image_id/ | Update cafe image |
+|  | PATCH | /images/:image_id/ | Partial update cafe image |
+|  | DELETE | /images/:image_id/ | Delete cafe image |
+| Like | GET | /cafe/:cafe_id/like/?user_id | Retrieve if the user liked the cafe |
+|  | POST | /like/ | Like cafe |
+|  | DELETE | /like/ | Cancel liked cafe |
+| Menu | GET | /menus/?cafe_id | List cafe menus |
+|  | GET | /menus/:menu_id | Retrieve cafe menu |
+|  | POST | /menus/ | Create cafe menu |
+|  | PUT | /menus/:menu_id | Update cafe menu |
+|  | PATCH | /menus/:menu_id | Partial update cafe menu |
+|  | DELETE | /menus/:menu_id | Delete cafe menu |
+| Review | GET | /reviews/?cafe_id | List cafe review |
+|  | GET | /reviews/:review_id | Get cafe review |
+|  | POST | /reviews/ | Add cafe review |
+|  | DELETE | /reviews/:review_id | Delete cafe review |
+| BoardArticle | GET | /board/?cafe_id | List cafe board articles |
+|  | GET | /board/:article_id/ | Retrieve cafe board article |
+|  | POST | /board/ | Post cafe board article |
+|  | PUT | /board/:article_id/ | Update cafe board article |
+|  | PATCH | /board/:article_id/ | Partial update cafe board article |
+|  | DELETE | /board/:article_id/ | Delete cafe board article |
+| BoardComment | GET | /comments/?article_id | List comments on article |
+|  | GET | /comments/:comment_id/ | Retreive comment |
+|  | POST | /comments/ | Create comment |
+|  | PUT | /comments/:comment_id/ | Update comment  |
+|  | PATCH | /comments/:comment_id/ | Partial update comment |
+|  | DELETE | /comments/:comment_id/ | Delete comment |
 
 ## Implementation Plan
 
-Designing service UI for mobile and web with Figma based on design diagrams will be conducted during sprint 3. 
+Designing User Interface for mobile and web with Figma based on design diagrams will be also conducted during sprint 3. 
 
-| **Sprint** | **Feature** |
-| --- | --- |
-| Sprint 3 | [1.1. Sign In](#1-1-sign-in)<br>[1.2. Sign Up](#1-2-sign-up)<br>[1.3. Create Profile](#1-3-cafe-profile)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[2.1. Sign In (*Cago Admin*)](#2-1-sign-in)<br>[2.2. Sign Up (*Cago Admin*)](#2-2-sign-up)<br>[2.3. Add Business Information](#2-3-add-business-information)<br>[2.4. Cafe Open/Closed Toggle Switch](#2-4-cafe-openclosed-toggle-switch) <br>[2.5. Cafe Management Dashboard](#2-5-cafe-management-dashboard)<br>[2.6. Show the Preview of Cafe Information](#2-6-show-the-preview-of-cafe-information)<br>[2.7. Edit Cafe Introduction](#2-7-edit-cafe-introduction)<br>[2.8. Edit Business Information](#2-8-edit-business-information) | 
-| Sprint 4 | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br> [1.5. Cafe Detail View](#1-5-cafe-detail-view)<br>[1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br>[2.9. Show the Entire Reviews](#2-9-show-the-entire-reviews)<br>[2.12. Display Entire Menu & Sold-out Toggle Switch](#2-12-display-entire-menu--sold-out-toggle-switch)<br>[2.13. Add a Menu](#2-13-add-a-menu)| 
-| Sprint 5 | [1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.10. Show Cafe Board Page and Edit Cafe Announcements](#2-10-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.11. Leave a Comment to Announcements](#2-11-Leave-a-Comment-to-Announcements)|
+| **Page** | **Feature** | **Difficulty** | **Sprint** | **Lead Assignee** | **Done** |
+| --- | --- | --- | --- | --- | --- |
+| Sign In | signin | 1 | 3 | Park Jihyeong | X | 
+| Sign In(Admin) | signin(admin) | 1 | 3 | Park Jihyeong | X | 
+| Sign Up | signup | 1 | 3 | Park Jihyeong | X | 
+| Sign Up(Admin) | signup(admin) | 1 | 3 | Park Jihyeong | X | 
+| - | header | 1 | 3 | Oh Jinho | X | 
+| - | header(admin) | 1 | 3 | Oh Jinho | X | 
+| Create Profile | create customer profile | 1 | 3 | Park Jihyeong | X | 
+| Business Info | create cafe and manager profile with business information | 2 | 3 | Park Jihyeong | X | 
+| Dashboard | get managing cafe list | 2 | 3 | Oh Jinho | X | 
+| | cafe dashboard for managers | 3 | 3 | Oh Jinho | X | 
+| Cafe Image | edit cafe images | 4 | 4 | Jeon Hyeongmin | X | 
+| Cafes | get cafe list | 4 | 4 | Jeon Hyeongmin | X | 
+|  | get cafe detail | 3 | 4 | Jeon Hyeongmin | X | 
+| Cafe Info | get cafe information | 2 | 3 | Oh Jinho | X | 
+|  | edit cafe information | 2 | 3 | Oh Jinho | X | 
+| Cafe Menu | get cafe menu | 2 | 4 | Choi Joonwoo | X | 
+|  | add cafe menu | 2 | 4 | Choi Joonwoo | X | 
+|  | edit cafe menu | 2 | 4 | Choi Joonwoo | X | 
+| Cafe Review | get cafe reviews | 2 | 4 | Jeon Hyeongmin | X | 
+|  | add cafe reviews | 3 | 4 | Jeon Hyeongmin | X | 
+|  | delete cafe reviews | 3 | 4 | Jeon Hyeongmin | X | 
+| Cafe Board | get cafe articles | 2 | 5 | Choi Joonwoo | X | 
+|  | get article details & comments | 2 | 5 | Choi Joonwoo | X | 
+|  | post cafe articles | 2 | 5 | Choi Joonwoo | X | 
+|  | delete cafe articles | 2 | 5 | Choi Joonwoo | X | 
 
 ## Testing Plan
-Unit/functional tests would be conducted for all implemented functions during certain sprint. Once integration function is made, integration testing will be conducted. *Cago* will cover up code coverage over 80% for entire code.
 
 ### Unit Testing
-*Cago* will use React-testing-library, Jest, Enzyme for Frontend test and python default unittest for Backend test. For checking external dependencies in unit, Mocking would be used as main. 
+*Cago* will use React Testing Library with Jest for Frontend testing, and unit test provided by Django Rest Framework for Backend testing. Each component or function would be tested with a corresponding test script, class, or function. For checking external dependencies, mocking would be used as main.
 
 ### Functional Testing
-*Cago* will use React-testing-library, Jest and Django rest framework unittest to check whether it is mapped to API well or not. Mocking would be the main strategy.
+Using React Testing Library and Jest to test whether it accepts the user stories, per page. All the implemented API on Django application is tested with Django Rest Framework unit testing class.
 
 ### Integration Testing
-*Cago* will use Travis CI and Sonarcloud for code statics and stability. 
+Using Travis CI and Sonarcloud for static analysis. 
