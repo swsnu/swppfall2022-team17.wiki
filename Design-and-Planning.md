@@ -24,7 +24,8 @@ The web server runs open-source React web framework Next.js, and the web applica
 
 ### Frontend Pages and Components
 
-#### *1. Cago*
+#### *1. Cago*  
+*Cago* service for cafe visitors who will be implicit cafe customers
 ![cago-whole](https://user-images.githubusercontent.com/99789966/198814551-97f200fd-2395-4f8c-86be-12aa41d9b034.png)
 
 # 
@@ -38,7 +39,8 @@ The web server runs open-source React web framework Next.js, and the web applica
 
 
 
-#####  Cafe features overview
+#####  *Cago* features overview  
+Overview of *Cago* functions after authentication check. 
 <img width="3751" alt="rs-ui-cago-cafe-overview" src="https://user-images.githubusercontent.com/99789966/198812545-3bba2b12-839b-4d79-a6da-2deb983700cc.png">
 
 
@@ -82,6 +84,7 @@ The web server runs open-source React web framework Next.js, and the web applica
 
 
 #### *2. Cago Admin*
+*Cago Admin* service for cafe manangers.
 ![admin-whole](https://user-images.githubusercontent.com/99789966/198814541-8176c7b4-3f92-49f6-93a1-55516ba95044.png)
 
 ##### Cago Admin Authentication
@@ -92,7 +95,8 @@ The web server runs open-source React web framework Next.js, and the web applica
 ![dashboard-info](https://user-images.githubusercontent.com/99789966/198813765-edbc35a7-8182-4839-a2f0-a3dfee8a1291.png)
 #
 
-##### Cago Admin features overview
+##### Cago Admin features overview  
+Overview of admin functions after authentication check.
 ![admin-feat-overview](https://user-images.githubusercontent.com/99789966/198814259-7729a52e-ac17-477c-b82e-3f9bc0adb678.png)
 
 #
@@ -164,8 +168,6 @@ The web server runs open-source React web framework Next.js, and the web applica
 
 
 
-
-## Implementation Plan
 
 ## Testing Plan
 Unit/functional tests would be conducted for all implemented functions during certain sprint. Once integration function is made, integration testing will be conducted. *Cago* will cover up code coverage over 80% for entire code.
