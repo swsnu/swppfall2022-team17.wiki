@@ -634,9 +634,9 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 ### *Cago*
 
-<img width="4695" alt="rs-ui-cago" src="https://user-images.githubusercontent.com/50629718/195968974-5c13c6cc-d46f-4cb0-b5dc-ecbaa75e3a7d.png">
+<img width="4695" alt="rs-ui-cago" src="https://user-images.githubusercontent.com/99789966/198812314-a3d8d1fa-7007-482c-8d5f-6272de94e0f8.png">
 
 
 ### *Cago Admin*
 
-<img width="3751" alt="rs-ui-cago-admin" src="https://user-images.githubusercontent.com/50629718/195968977-07749bc2-d735-47c8-b37a-767e5f0e9814.png">
+<img width="3751" alt="rs-ui-cago-admin" src="https://user-images.githubusercontent.com/99789966/198812176-59e021e7-ee8f-4e84-bb50-e3251e5da596.png">
