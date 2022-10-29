@@ -27,11 +27,14 @@ The web server runs open-source React web framework Next.js, and the web applica
 #### *1. Cago*
 ![cago-whole](https://user-images.githubusercontent.com/99789966/198814551-97f200fd-2395-4f8c-86be-12aa41d9b034.png)
 
+# 
 
 
 #####  Authentication and Profile Creation
 
 ![real-cago-auth](https://user-images.githubusercontent.com/99789966/198814013-a5d95734-f459-4754-952f-981bedd27764.png)
+
+#
 
 
 
@@ -39,27 +42,43 @@ The web server runs open-source React web framework Next.js, and the web applica
 <img width="3751" alt="rs-ui-cago-cafe-overview" src="https://user-images.githubusercontent.com/99789966/198812545-3bba2b12-839b-4d79-a6da-2deb983700cc.png">
 
 
+# 
+
+
+
 #####  Cafes -  main
 <img width="3751" alt="rs-ui-cago-cafes-main" src="https://user-images.githubusercontent.com/99789966/198812634-87b315ac-606a-4966-92b5-817513e869b9.png">
+
+#  
+
 
 
 #####  Cafes - info
 <img width="2000" alt="rs-ui-cago-cafes-info" src="https://user-images.githubusercontent.com/99789966/198812700-122c9d9c-1083-43be-b6c5-6d0978021a08.png">
 
+# 
+
+
 
 #####  Cafes - menu
 <img width="2000" alt="rs-ui-cago-cafes-menu" src="https://user-images.githubusercontent.com/99789966/198812721-15f816e5-e5d8-441b-b6f5-3f19923d9b17.png">
 
+# 
+
+
 
 #####  Cafes - reviews
-<img width="3751" alt="rs-ui-cago-cafe-reviews" src="https://user-images.githubusercontent.com/99789966/198812749-98ec222d-4386-4813-8af5-c45d3a4a8951.png">  
+<img width="3751" alt="rs-ui-cago-cafe-reviews" src="https://user-images.githubusercontent.com/99789966/198812749-98ec222d-4386-4813-8af5-c45d3a4a8951.png">
 
+
+
+# 
 
 
 ##### Cafes - Notice board
 <img width="3751" alt="rs-ui-cago-cafes-board" src="https://user-images.githubusercontent.com/99789966/198812769-9c54b580-aa2f-4ae2-834b-47653c7f7fe6.png">  
-  
 
+# 
 
 
 #### *2. Cago Admin*
@@ -149,7 +168,7 @@ The web server runs open-source React web framework Next.js, and the web applica
 ## Implementation Plan
 
 ## Testing Plan
-Unit/functional tests would be conducted for all implemented functions during certain sprint. Once integration function is made, integration testing will be conducted. *Cago* will cover up code coverage over 80%.
+Unit/functional tests would be conducted for all implemented functions during certain sprint. Once integration function is made, integration testing will be conducted. *Cago* will cover up code coverage over 80% for entire code.
 
 ### Unit Testing
 *Cago* will use React-testing-library, Jest, Enzyme for Frontend test and python default unittest for Backend test. For checking external dependencies in unit, Mocking would be used as main. 
