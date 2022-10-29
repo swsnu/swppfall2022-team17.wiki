@@ -12,13 +12,13 @@
 ### Cloud Network Architecture
 
 ![Cloud Network Architecture drawio](https://user-images.githubusercontent.com/99789966/198813261-8bd10d9c-2a28-42d0-b376-13af9a7afaf6.png)
-*Cago* is deployed on the cloud service AWS. We separate public subnets and private subnets so the web services placed in the private subnets cannot be directly accessed by the Internet. Instead we set up a load balancer on the public subnets, where Internet gateway is located, so it can route each services i.e. React and Django applic   ations by specific path or subdomain. The deployment is just simply upstreaming a new Docker image to ECR (Elastic Container Registry), then our ECS (Elastic Contaiener Service) cluster instantiates Fargate services wich run our applications by running the Docker image as a container.
+*Cago* is deployed on the cloud service AWS. We separate public subnets and private subnets so the web services placed in the private subnets cannot be directly accessed by the Internet. Instead we set up a load balancer on the public subnets, where Internet gateway is located, so it can route each services i.e. React and Django applications by specific path or subdomain. The deployment is just simply upstreaming a new Docker image to ECR (Elastic Container Registry), then our ECS (Elastic Container Service) cluster initializes Fargate services which runs our applications by running the Docker image as a container.
 
 ### Application Architecture
 
 ![Cago System Architecture drawio](https://user-images.githubusercontent.com/99789966/198813287-48358c7a-b9b0-4153-9af4-a5660d1caac2.png)  
 
-The web server runs open-source React web framework Next.js, and the web application server runs Djagno application, which is served by Nginx HTTP server and Gunicorn WSGI. The database server (which is deployed by AWS RDS) runs PostgreSQL database. Here the frontend application isn't just a static file bundles, so API request to the web application server can be directly performed by the browser or the Next.js server.
+The web server runs open-source React web framework Next.js, and the web application server runs Django application, which is served by Nginx HTTP server and Gunicorn WSGI. The database server (which is deployed by AWS RDS) runs PostgreSQL database. Here the frontend application isn't just a static file bundles, so API request to the web application server can be directly performed by the browser or the Next.js server.
 
 ## Design Details
 
@@ -84,7 +84,7 @@ Overview of *Cago* functions after authentication check.
 
 
 #### *2. Cago Admin*
-*Cago Admin* service for cafe manangers.
+*Cago Admin* service for cafe managers.
 ![admin-whole](https://user-images.githubusercontent.com/99789966/198814541-8176c7b4-3f92-49f6-93a1-55516ba95044.png)
 
 ##### Cago Admin Authentication
@@ -164,10 +164,17 @@ Overview of admin functions after authentication check.
 |  | GET | /cafe/:cafe_id/board/:article_id/ | Get article details |
 | BoardComment | POST | /cafe/:cafe_id/board/:article_id/ | Leave comment on article |
 |  | DELETE | /cafe/:cafe_id/board/:article_id/:comment_id | Edit comment |
-|  | PATCH | /cafe/:cafe_id/board/:article_id/:comment_id | Delete comment |
+|  | PATCH | /cafe/:cafe_id/board/:article_id/:comment_id | Delete comment |  
 
+## Implementation Plan
 
+Designing service UI for mobile and web with Figma based on design diagrams will be conducted during sprint 3. 
 
+| **Sprint** | **Feature** |
+| --- | --- |
+| Sprint 3 | [1.1. Sign In](#1-1-sign-in)<br>[1.2. Sign Up](#1-2-sign-up)<br>[1.3. Create Profile](#1-3-cafe-profile)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[2.1. Sign In (*Cago Admin*)](#2-1-sign-in)<br>[2.2. Sign Up (*Cago Admin*)](#2-2-sign-up)<br>[2.3. Add Business Information](#2-3-add-business-information)<br>[2.4. Cafe Open/Closed Toggle Switch](#2-4-cafe-openclosed-toggle-switch) <br>[2.5. Cafe Management Dashboard](#2-5-cafe-management-dashboard)<br>[2.6. Show the Preview of Cafe Information](#2-6-show-the-preview-of-cafe-information)<br>[2.7. Edit Cafe Introduction](#2-7-edit-cafe-introduction)<br>[2.8. Edit Business Information](#2-8-edit-business-information) | 
+| Sprint 4 | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br> [1.5. Cafe Detail View](#1-5-cafe-detail-view)<br>[1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br>[2.9. Show the Entire Reviews](#2-9-show-the-entire-reviews)<br>[2.12. Display Entire Menu & Sold-out Toggle Switch](#2-12-display-entire-menu--sold-out-toggle-switch)<br>[2.13. Add a Menu](#2-13-add-a-menu)| 
+| Sprint 5 | [1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.10. Show Cafe Board Page and Edit Cafe Announcements](#2-10-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.11. Leave a Comment to Announcements](#2-11-Leave-a-Comment-to-Announcements)|
 
 ## Testing Plan
 Unit/functional tests would be conducted for all implemented functions during certain sprint. Once integration function is made, integration testing will be conducted. *Cago* will cover up code coverage over 80% for entire code.
