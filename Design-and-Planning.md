@@ -5,7 +5,7 @@
 ### Document Revision History
 | **Version** | **MM-DD-YYYY** | **Comment** |
 | --- | --- | --- |
-| 1.0 | 10-28-2022 | initial version |
+| 1.0 | 10-29-2022 | initial version |
 
 ## System Architecture
 
@@ -56,12 +56,12 @@ The web server runs open-source React web framework Next.js, and the web applica
 |  | POST | /cafes/ | Create cafe |
 |  | PUT | /cafes/:cafe_id/ | Update cafe |
 |  | PATCH | /cafes/:cafe_id/ | Partial update cafe |
-| CafeImage | GET | /images/?cafe_id | List cafe images of cafe |
-|  | POST | /images/ | Create cafe image |
-|  | PUT | /images/:image_id/ | Update cafe image |
-|  | PATCH | /images/:image_id/ | Partial update cafe image |
-|  | DELETE | /images/:image_id/ | Delete cafe image |
-| Like | GET | /cafe/:cafe_id/like/?user_id | Retrieve if the user liked the cafe |
+| CafeImage | GET | /cafe-images/?cafe_id | List cafe images of cafe |
+|  | POST | /cafe-images/ | Create cafe image |
+|  | PUT | /cafe-images/:image_id/ | Update cafe image |
+|  | PATCH | /cafe-images/:image_id/ | Partial update cafe image |
+|  | DELETE | /cafe-images/:image_id/ | Delete cafe image |
+| Like | GET | /like/?user_id?cafe_id | Retrieve if the user liked the cafe |
 |  | POST | /like/ | Like cafe |
 |  | DELETE | /like/ | Cancel liked cafe |
 | Menu | GET | /menus/?cafe_id | List cafe menus |
