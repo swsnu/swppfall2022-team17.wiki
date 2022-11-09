@@ -6,6 +6,8 @@
 | **Version** | **MM-DD-YYYY** | **Comment** |
 | --- | --- | --- |
 | 1.0 | 10-29-2022 | initial version |
+| 1.1 | 11-09-2022 | second version |
+
 
 ## System Architecture
 
@@ -41,16 +43,12 @@ The web server runs open-source React web framework Next.js, and the web applica
 
 | **Model** | **Method** | **Endpoint** | **Description** |
 | --- | --- | --- | --- |
-| User | POST | /auth/signin/ | Sign in |
-|  | POST | /auth/signup/ | Sign up |
+| User | POST | /auth/signin/?redirect | Sign in |
+|  | POST | /auth/signup/?redirect | Sign up |
 |  | GET | /auth/logout/ | Log out |
 | CustomerProfile | GET | /customer-profile/:profile_id | Retrieve customer profile |
 |  | GET | /customer-profile/?user_id | Retrieve customer profile of user |
 |  | POST | /customer-profile/ | Create customer profile |
-| ManagerProfile | GET | /manager-profiles/?cafe_id?user_id | List manager profiles by cafe or user |
-|  | GET | /manager-profiles/:profile_id/ | Retrieve manager profile|
-|  | POST | /manager-profiles/ | Create manager profile
-|  | DELETE | /manager-profiles/:profile_id/ | Delete manager profile
 | Cafe | GET | /cafes/?location?manager | List cafes filtered by location or manager |
 |  | GET | /cafes/:cafe_id/ | Retrieve cafe details |
 |  | POST | /cafes/ | Create cafe |
@@ -93,14 +91,12 @@ Designing User Interface for mobile and web with Figma based on design diagrams 
 
 | **Page** | **Feature** | **Difficulty** | **Sprint** | **Lead Assignee** | **Done** |
 | --- | --- | --- | --- | --- | --- |
-| Sign In | signin | 1 | 3 | Park Jihyeong | X | 
-| Sign In(Admin) | signin(admin) | 1 | 3 | Park Jihyeong | X | 
-| Sign Up | signup | 1 | 3 | Park Jihyeong | X | 
-| Sign Up(Admin) | signup(admin) | 1 | 3 | Park Jihyeong | X | 
-| - | header | 1 | 3 | Oh Jinho | X | 
-| - | header(admin) | 1 | 3 | Oh Jinho | X | 
+| Sign In | signin | 1 | 3 | Park Jihyeong | O | 
+| Sign Up | signup | 1 | 3 | Park Jihyeong | O | 
+| - | header | 1 | 3 | Oh Jinho | O | 
+| - | header(admin) | 1 | 3 | Oh Jinho | O | 
 | Create Profile | create customer profile | 1 | 3 | Park Jihyeong | X | 
-| Business Info | create cafe and manager profile with business information | 2 | 3 | Park Jihyeong | X | 
+| Business Info | create cafe and manager profile with business information | 2 | 3 | Park Jihyeong | O | 
 | Dashboard | get managing cafe list | 2 | 3 | Oh Jinho | X | 
 | | cafe dashboard for managers | 3 | 3 | Oh Jinho | X | 
 | Cafe Image | edit cafe images | 4 | 4 | Jeon Hyeongmin | X | 
@@ -118,7 +114,8 @@ Designing User Interface for mobile and web with Figma based on design diagrams 
 |  | get article details & comments | 2 | 5 | Choi Joonwoo | X | 
 |  | post cafe articles | 2 | 5 | Choi Joonwoo | X | 
 |  | delete cafe articles | 2 | 5 | Choi Joonwoo | X | 
-
+| Geocoding | Address selection | 3 | 5 | Choi Joonwoo | X |
+| Geocoding | Coordinates auto adding | 3 | 5 | Choi Joonwoo | X |
 ## Testing Plan
 
 ### Unit Testing
@@ -128,4 +125,4 @@ Designing User Interface for mobile and web with Figma based on design diagrams 
 Using React Testing Library and Jest to test whether it accepts the user stories, per page. All the implemented API on Django application is tested with Django Rest Framework unit testing class.
 
 ### Integration Testing
-Using Travis CI and Sonarcloud for static analysis. 
+Using Travis CI and Sonarcloud for static analysis.
