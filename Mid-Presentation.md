@@ -16,13 +16,14 @@
 ## Design
 
 - *Cago* and *Cago Admin* : as a window to communicate
-- more...plz
+- Simple black and white design for mid presentation
 
 ## Live Demo
 
 - Sign In page, Sign Up page
 - Authorization
 - Register Cafe page
+- Admin side service mock progress(register cafe, cafe information check)
 
 ## Further Implementation
 
