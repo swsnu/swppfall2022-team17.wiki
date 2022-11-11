@@ -326,11 +326,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 
 
-#### 2. 1. Add Business Information 
+#### 2. 1. Register Cafe
 
 **Actor**
 
-- *Cago Admin* user who wants to add business information as a cafe owner
+- *Cago Admin* user who wants to register cafe as a cafe owner
 
 **Scenario**
 
@@ -375,7 +375,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The cafe is open and the user should not see the 'closed' mark
 
 
-#### 2. 3. Cafe Management Dashboard for *Cago Admin*
+#### 2. 3. Cago management Dashboard for *Cago Admin*
 
 **Actor**
 
@@ -470,7 +470,27 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
         - If the user does not confirm, the user should be able to resume modifying the phone number
 
 
-#### 2. 7. View Entire Reviews 
+#### 2. 7. Add Menu
+
+**Actor**
+
+- *Cago Admin* user who wants to add a menu.
+
+**Scenario**
+
+- When the user clicks the 'add' button of the cafe menu box, a pop-up page is shown.
+- Users can input the name of the menu and picture of the menu, and select the category.
+
+**Acceptance Tests**
+
+1.  - When the user clicks the button to add a menu
+    - And the user sets a menu information
+    - If the user clicks confirm button, then the user should see the new menu
+    - If the user clicks cancel button, then the user should see the previous menu
+    - If the user clicks cancel button after modifying the menu, then the user should be asked to confirm the discard of changes before the user see the previous menu
+        - If the user does not confirm, the user should be able to resume modifying the menu
+
+#### 2. 8. View Entire Reviews 
 
 **Actor**
 
@@ -480,16 +500,16 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 - When the user accesses the 'Cafe review' page, 'I like this point:' box, average ratings and review list box appear.
 
-#### 2. 8. Show Cafe Board Page and Edit Cafe Announcements
+#### 2. 9. Show Cafe Board Page and Edit Cafe Announcements
 
 **Actor**
 
-- Users who want to check the announcements or write/edit the cafe announcement.
+- *Cago Admin* user who wants to check the announcements or write/edit the cafe announcement.
 
 **Scenario**
 
 - When the user accesses the 'Cafe notice board' page, 'Cafe announcement' box appears.
-- Similar to **2. 6**, users can write or edit the cafe announcement by clicking the 'post' button and 'edit' button respectively.
+- Similar to **2. 5**, users can write or edit the cafe announcement by clicking the 'post' button and 'edit' button respectively.
 - When the user clicks each button, the textarea pops up and the user can write or edit the announcement. User can input some pictures for more information.
 - After writing the announcement, click the 'confirm' button to save the change or 'cancel' button to cancel the change.
 
@@ -503,11 +523,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
         - If the user does not confirm, the user should be able to resume modifying the announcement
 
 
-#### 2. 9. Leave Comments to Announcements
+#### 2. 10. Leave Comments to Announcements
 
 **Actor**
 
-- Users who want to leave comments of each post
+- *Cago Admin* user who wants to leave comments of each post
 
 **Scenario**
     
@@ -526,16 +546,18 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 3.  - If the comment content textarea is empty, the 'add a comment' button should be disabled
 
 
-#### 2. 10. Display Entire Menu & Sold-out Toggle Switch
+#### 2. 11. Edit Menu & Sold-out Toggle Switch
 
 **Actor**
 
-- *Cago Admin* user who wants to check the menu or make some menu sold out
+- *Cago Admin* user who wants to edit the menu or make some menu sold out
 
 **Scenario**
 
 - When the user accesses the 'Cafe menu' page, 'Cafe menu' box appears.
 - If some menu are out of stock, user can toggle the switch to block the reservation.
+- When the user wants to edit 'Cafe menu', click each certain menu and the detail page pops up.
+- User can edit the name, image and category of the menu.
 
 **Acceptance Tests**
 
@@ -545,26 +567,12 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 2.  - When the user toggle the switch to 'off'
     - The user should not see the 'sold out' mark on the menu
 
+3. - When the user clicks each Menu
+   - The detail page pops up.
+   - When the user clicks the add button, change has reflected. 
 
-#### 2. 11. Add Menu
 
-**Actor**
 
-- Users who want to add a menu.
-
-**Scenario**
-
-- When the user clicks the 'add' button of the cafe menu box, a pop-up page is shown.
-- Users can input the name of the menu and picture of the menu, and select the category.
-
-**Acceptance Tests**
-
-1.  - When the user clicks the button to add a menu
-    - And the user sets a menu information
-    - If the user clicks confirm button, then the user should see the new menu
-    - If the user clicks cancel button, then the user should see the previous menu
-    - If the user clicks cancel button after modifying the menu, then the user should be asked to confirm the discard of changes before the user see the previous menu
-        - If the user does not confirm, the user should be able to resume modifying the menu
 
 ### Sprint Plan
 
@@ -572,16 +580,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 | --- | --- |
 | Sprint 2 | Create Project App, Deployment, Initial Setting |
 | Sprint 3 | [1.1. Sign up](#1-1-sign-up)<br>[1.2. Sign In](#1-2-sign-in)<br>[1.3. Create Customer Profile](#1-3-create-customer-profile)<br>[2.1. Add Business Information](#2-1-add-business-information)<br>[2.4. Show the Preview of Cafe Information](#2-4-show-the-preview-of-cafe-information) | 
-| Sprint 4 |  [1.5. Cafe Detail View](#1-5-cafe-detail-view)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br>[2.2. Cafe Open/Closed Toggle Switch](#2-2-cafe-openclosed-toggle-switch) <br>[2.5. Edit Cafe Introduction](#2-5-edit-cafe-introduction)<br>[2.6. Edit Business Information](#2-6-edit-business-information)<br>[2.7. View Entire Reviews](#2-7-view-entire-reviews)<br>[2.10. Display Entire Menu & Sold-out Toggle Switch](#2-10-display-entire-menu--sold-out-toggle-switch)<br>[2.11. Add Menu](#2-11-add-menu)| 
-| Sprint 5 | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br>[1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.3. Cafe Management Dashboard](#2-3-cafe-management-dashboard)<br>[2.8. Show Cafe Board Page and Edit Cafe Announcements](#2-10-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.9. Leave Comments to Announcements](#2-11-Leave-Comments-to-Announcements)|
+| Sprint 4 |  [1.5. Cafe Detail View](#1-5-cafe-detail-view)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br>[2.2. Cafe Open/Closed Toggle Switch](#2-2-cafe-openclosed-toggle-switch) <br>[2.5. Edit Cafe Introduction](#2-5-edit-cafe-introduction)<br>[2.6. Edit Business Information](#2-6-edit-business-information)<br>[2.7. Add Menu](#2-7-add-menu)<br>[2.8. View Entire Reviews](#2-8-view-entire-reviews)<br>[2.11. Edit Menu & Sold-out Toggle Switch](#2-10-edit-menu--sold-out-toggle-switch)<br>| 
+| Sprint 5 | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br>[1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.3. Cafe Management Dashboard](#2-3-cafe-management-dashboard)<br>[2.9. Show Cafe Board Page and Edit Cafe Announcements](#2-9-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.10. Leave Comments to Announcements](#2-10-Leave-Comments-to-Announcements)|
 
 ## User Interface Requirements
-
-### *Cago*
-
-<img width="4695" alt="rs-ui-cago" src="https://user-images.githubusercontent.com/99789966/198812314-a3d8d1fa-7007-482c-8d5f-6272de94e0f8.png">
-
-
-### *Cago Admin*
-
-<img width="3751" alt="rs-ui-cago-admin" src="https://user-images.githubusercontent.com/99789966/198812176-59e021e7-ee8f-4e84-bb50-e3251e5da596.png">
