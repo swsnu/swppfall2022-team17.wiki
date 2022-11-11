@@ -8,6 +8,8 @@
 | --- | --- | --- |
 | 1.0 | 10-14-2022 | initial version |
 | 1.1 | 10-29-2022 | modify&add some spec <br> modify sprint plan |
+| 1.2 | 11-11-2022 | modify sprint plan& edit features |
+
 
 ### Team Information
 
@@ -52,55 +54,13 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 ### 1. *Cago*
 
-#### 1. 1. Sign In
+#### 1. 1. Sign Up
 
-**Actor**
-
-- Registered users who want to use *Cago*
-
-**Scenario**
-
-- When the user accesses the 'Sign ip' page, 'Sign In' box, and 'Sign Up' button appear.
-- 'Sign In' box includes an email field, password field, and 'Sign In' button.
-- When the user types in all the fields in the box correctly and clicks the 'Sign In' button, the user can sign in. 
-- After sigining in, if the user doesn't have a customer profile, the user is redirected to the 'Create profile' page.
-- Otherwise, the user is redirected to the 'Cafes' page.
-- When the user click 'Sign Up' button, the user is redirected to 'Sign up' page.
-- The valid form of email, and password is as follows:
-    - email: Refer to [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322)
-    - password: A string of 10 to 20 characters including uppercase and lowercase letters, numbers, special characters.
-
-**Acceptance Tests**
-
-1.  - Given the user has filled out the fields with valid email and password
-    - Given the given credentials matches the user database
-    - Given the given credentials matches the customer profile database
-    - When the user clicks the 'Sign In' button
-    - The user is redirected to the 'Cafes' page
-
-2.  - Given the user has filled out the fields with valid email and password
-    - Given the given credentials matches the user database
-    - Given the given credentials do not match the customer profile database
-    - When the user clicks the 'Sign In' button
-    - The user is redirected to the 'Create profile' page
-
-3.  - Given the user has filled out the fields with valid email and password
-    - Given the given credentials do not match the user database
-    - When the user clicks the 'Sign In' button
-    - The user should see the following alert message 'Incorrect email or password'
-    - Then the user should remain on 'Sign in' page
-
-4.  - Given the user has filled out the fields with an invalid email
-    - Then the user shouldn't be able to click 'Sign In' button
-
-5.  - When the user clicks the 'Sign Up' button
-    - The user is redirected to 'Sign up' page
-
-#### 1. 2. Sign Up
 
 **Actor**
 
 - Unregistered users who want to use *Cago*
+- Sign up will reflect both *Cago* and *Cago Admin*'s potential users.
 
 **Scenario**
 
@@ -109,7 +69,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 - When the user fills in email field with existing email and click the 'Continue' button, the user redirected to 'Sign in' page.
 - When the user fills in email field correctly but with not existing email and click the 'Continue' button, 'Sign up' box changes.
 - The changed 'Sign up' box includes an password field, confirm password field and 'Sign Up' button.
-- When the user fills in all fields correctly and click the 'Sign Up' button, the user is signed up and will be immediately signed in. Then the user redirected to 'Create profile' page.
+- When the user fills in all fields correctly and click the 'Sign Up' button, the user is signed up and will be immediately signed in. A user who desires to use *Cago* service is redirected to 'Create profile' page and the one who desires for *Cago Admin* is redirected to 'Admin dashboard' page.
 - The valid form of email, and password is as follows:
     - email: Refer to [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322)
     - password: A string of 10 to 20 characters including uppercase and lowercase letters, numbers, and special characters.
@@ -129,30 +89,87 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - Then the user should see 'Invalid email' near the email field
 
 4.  - After the 'Sign up' page changes
-    - Given the user has filled out the fields with valid password and confirm password field
+    - Given the user who desires to use *Cago* service has filled out the fields with valid password and confirm password field
     - When the user clicks the 'Sign Up' button
     - Then the user is signed up and immediately signed in redirected to 'Create profile' page.
 
-5.  - After the 'Sign up' page changes
+5. - After the 'Sign up' page changes
+    - Given the user who desires to use *Cago Admin* service has filled out the fields with valid password and confirm password field
+    - When the user clicks the 'Sign Up' button
+    - Then the user is signed up and immediately signed in redirected to 'Admin dashboard' page.
+
+6.  - After the 'Sign up' page changes
     - Given the user has filled out the fields with invalid password
     - When the user clicks the 'Sign Up' button
     - Then the user should see 'Password should be 10 to 20 characters including uppercase and lowercase letters, numbers, and special characters' near the password field
 
-6.  - After the 'Sign up' page changes
+7.  - After the 'Sign up' page changes
     - Given the user has filled out the fields with valid password and diffrent password on confirm password field
     - When the user clicks the 'Sign Up' button
     - Then the user should see 'Password is not same each other' near the confirm password field
 
-#### 1. 3. Create Profile
+#### 1. 2. Sign In
 
 **Actor**
 
-- Users who sign up or sign in first on *Cago*
+- Registered user who wants to use *Cago* or *Cago Admin*
+
+**Scenario**
+
+- When the user accesses the 'Sign ip' page, 'Sign In' box, and 'Sign Up' button appear.
+- 'Sign In' box includes an email field, password field, and 'Sign In' button.
+- When the user types in all the fields in the box correctly and clicks the 'Sign In' button, the user can sign in. 
+- After signing in, if the *Cago* user doesn't have a customer profile, the user is redirected to the 'Create profile' page.
+- Otherwise, the *Cago* user is redirected to the 'Cafes' page and *Cago Admin* user is redirected to 'Admin Dashboard' page. 
+- When the user click 'Sign Up' button, the user is redirected to 'Sign up' page.
+- The valid form of email, and password is as follows:
+    - email: Refer to [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322)
+    - password: A string of 10 to 20 characters including uppercase and lowercase letters, numbers, special characters.
+
+**Acceptance Tests**
+
+1.  - Given the user has filled out the fields with valid email and password
+    - Given the given credentials matches the user database
+    - Given the given credentials matches the customer profile database
+    - When the user clicks the 'Sign In' button
+    - The user is redirected to the 'Cafes' page
+
+2.  - Given the *Cago* user has filled out the fields with valid email and password 
+    - Given the given credentials matches the user database
+    - Given the given credentials do not match the customer profile database
+    - When the user clicks the 'Sign In' button
+    - The user is redirected to the 'Create profile' page
+
+3.  - Given the *Cago Admin* user has filled out the fields with valid email and password 
+    - Given the given credentials matches the user database
+    - Given the given credentials do not match the customer profile database
+    - When the user clicks the 'Sign In' button
+    - The user is redirected to the 'Admin dashboard' page
+
+
+4.  - Given the user has filled out the fields with valid email and password
+    - Given the given credentials do not match the user database
+    - When the user clicks the 'Sign In' button
+    - The user should see the following alert message 'Incorrect email or password'
+    - Then the user should remain on 'Sign in' page
+
+5.  - Given the user has filled out the fields with an invalid email
+    - Then the user shouldn't be able to click 'Sign In' button
+
+6.  - When the user clicks the 'Sign Up' button
+    - The user is redirected to 'Sign up' page
+
+
+#### 1. 3. Create Customer Profile
+
+**Actor**
+
+- *Cago* User who signs up for the first time or signs in without customer profile in *Cago* 
 
 **Scenario**
 
 - When the user accesses the 'Create profile' page, 'Create profile' box appears.
-- 'Create profile' box includes display name field and 'Upload Profile Image' button, 'Create' button.
+- 'Create profile' box includes display name field and 'Upload Profile Image' button, 'Create' button with te default profile image.
 - Before the user uploads profile image, 'Upload Profile Image' button shows basic image.
 - When the user click 'Upload Profile Image' button, the user can choose images to upload.
 - After the user upload image, 'Upload Profile Image' button shows uploaded image.
@@ -160,10 +177,14 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Acceptance Tests**
 
-1.  - Given name which doesn't exist in 'Customer profile' database and click 'Create' button.
+1.  - Given name which doesn't exist in 'Customer profile' database and does not upload Profile image and click 'Create' button.
     - The user is redirected to 'Cafes' page.
 
-2.  - Given name which exists in 'Customer profile' database and click 'Create' button.
+2. - Given name which doesn't exist in 'Customer profile' database and user uploaded him or her own profile image. 
+    - Upload profile image is shown. 
+    - The user is redirected to 'Cafes' page. 
+
+3.  - Given name which exists in 'Customer profile' database and click 'Create' button.
     - The user should see 'already existing name' near the display name field.
     - The user stay in 'Create profile' page.
 
@@ -171,7 +192,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Actor**
 
-- Users who want to see the suggested cafe based on their location
+- User who wants to see the suggested cafe based on their location
 
 **Scenario**
 
@@ -190,23 +211,23 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The highlighted icons change according to the changed criterion
 
 
-#### 1. 5. Cafe Detail View
+#### 1. 5. Cafe Detail Modal
 
 **Actor**
 
-- Users who want to see the cafe information
+- User who wants to know about certain cafe's detail in quick by modal. 
 
 **Scenario**
 
-- When the user clicks the cafe icon, a brief summary of cafe pops up. This brief information should include the name of cafe, address, phone number, and the congestion level, etc.
-- If the user wants to know more detailed information, click the 'more' button to be redirected to the 'Cafe home' page.
+- When the user clicks the cafe icon, a brief summary of cafe pops up. This brief information should include the name of cafe, address and phone number.
+- If the user wants to know more detailed information, click the 'more' button to be redirected to the 'Cafe dashboard' page.
 
 **Acceptance Tests**
 
 1.  - When the user clicks the cafe icon
     - The brief detail should pop up, and the user should see a summary about the cafe and 'more' button.
     - When the user clicks the 'more' button
-    - The user is redirected to corresponding 'Cafe home' page
+    - The user is redirected to corresponding 'Cafe dashboard' page
 
 2.  - When the user clicks the cafe icon
     - The brief detail should pop up, and the user should see a summary about the cafe and 'more' button.
@@ -218,13 +239,13 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Actor**
 
-- Users who want to check the cafe information in detail
+- User who wants to check the cafe information in detail
 
 **Scenario**
 
--  When the user accesses the 'Cafe home' page, following tabs would appear: 'Cafe information', 'Cafe review', 'Cafe menu', and 'Cafe board'. For default, 'Cafe menu' is shown.
-- In the 'Cafe information' tab, users can get information about the cafe, such as cafe introduction, business information, crowdedness, and statistics.
-- 'Statistics' box shows the number of entire orders, the number of entire reviews, and the number of likes.
+-  When the user accesses the 'Cafe dashboard' page, following tabs would appear: 'Cafe information', 'Cafe review', 'Cafe menu', and 'Cafe board'. For default, 'Cafe menu' is shown.
+- In the 'Cafe information' tab, users can get information about the cafe consistf of cafe introduction, business information, crowdedness, and statistics.
+- 'Statistics' box shows the number of entire orders, the number of reviews, and the number of likes.
 
 **Acceptance Tests**
 
@@ -235,7 +256,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Actor**
 
-- Users who want to read or write reviews
+- User who wants to read or write reviews
 
 **Scenario**
 
@@ -249,7 +270,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 1.  - Given the user is on 'Cafe review' tab
     - The user should see the ranking table of “I like this point: “, average ratings of the cafe, reviews, and 'Write a Review' button
 
-    2.
+2.
     - When the user clicks 'Write a Review' button
     - A certification window pops up, and the user should upload a picture of receipt
     - After certification, the user can write a new review
@@ -263,7 +284,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Actor**
 
-- Users who want to see menus of the cafe
+- User who wants to see menu of the cafe
 
 **Scenario**
 
@@ -272,14 +293,14 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 **Acceptance Tests**
 
 1.  - Given the user is on 'Cafe menu' tab
-    - The user should see categorized menus which are set by the cafe owner using *Cago Admin*
+    - The user should see categorized menu which are set by the cafe owner using *Cago Admin*
 
 
 #### 1. 9. Cafe Board Tab
 
 **Actor**
 
-- Users who want to see the announcements and leave comments of each post
+- User who wants to see the announcements and leave comments of each post
 
 **Scenario**
     
@@ -303,100 +324,24 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 ### 2. *Cago Admin*
 
-#### 2. 1. Sign In
+
+
+#### 2. 1. Add Business Information 
 
 **Actor**
 
-- Registered users who want to use *Cago Admin*
+- *Cago Admin* user who wants to add business information as a cafe owner
 
 **Scenario**
 
-- When the user click 'Continue' button on 'Sign up' page with existed email, 'Sign in' page shows up.
-- 'Sign in' page shows up, 'email' field, 'password' field, 'Sign In' button.
-- When the user types in all the fields in the box correctly and clicks the 'Sign In' button, the user can sign in. After sigining in, the user is redirected to the 'Dashboard' page.
-- The valid form of email, and password is as follows:
-    - email: Refer to [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322)
-    - password: A string of 10 to 20 characters including uppercase and lowercase letters, numbers, special characters.
-
-**Acceptance Tests**
-
-1.  - Given the user has filled out the fields with valid email and password
-    - Given the given credentials matches the user database
-    - When the user clicks the 'Sign In' button
-    - The user is redirected to the 'Dashboard' page
-
-2.  - Given the user has filled out the fields with valid email and password
-    - Given the given credentials do not match the user database
-    - When the user clicks the 'Sign In' button
-    - The user should see the following alert message 'Incorrect email or password'
-    - Then the user should remain on 'Sign in' page
-
-3.  - Given the user has filled out the fields with an invalid email
-    - Then the user shouldn't be able to click 'Sign In' button
-
-
-#### 2. 2. Sign Up
-
-**Actor**
-
-- Unregistered users who want to use *Cago Admin*
-
-**Scenario**
-
-- When the user accesses *Cago Admin*, 'Sign up' page shows up.
-- When the user accesses the 'Sign up' page, 'Sign up' box appears.
-- 'Sign up' box includes an email field and 'Continue' button.
-- When the user fills in email field with existing email and click the 'Continue' button, the user redirected to 'Sign in' page.
-- When the user fills in email field correctly but with not existing email and click the 'Continue' button, 'Sign up' page changes.
-- The changed 'Sign up' box includes an password field, confirm password field and 'Sign Up' button.
-- When the user fills in all fields correctly and click the 'Sign Up' button, the user is signed up and will be immediately signed in. Then the user redirected to 'Dashboard' page.
-- The valid form of email, and password is as follows:
-    - email: Refer to [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322)
-    - password: A string of 10 to 20 characters including uppercase and lowercase letters, numbers, and special characters.
-
-**Acceptance Tests**
-
-1.  - Given the user has filled out email field with valid email which exists in user database.
-    - When the user clicks the 'Continue' button
-    - Then the user is redirected to 'Sign in' page
-
-2.  - Given the user has filled out email field with valid email which don't exist in user database.
-    - When the user clicks the 'Continue' button
-    - Then 'Sign up' page changes.
-
-3.  - Given the user has filled out email field with invalid email
-    - When the user clicks the 'Continue' button
-    - Then the user should see 'Invalid email' near the email field
-
-4.  - After the 'Sign up' page changes
-    - Given the user has filled out the fields with valid password and confirm password field
-    - When the user clicks the 'Sign Up' button
-    - Then the user is signed up and immediately signed in, redirected to 'Dashboard' page.
-
-5.  - After the 'Sign up' page changes
-    - Given the user has filled out the fields with invalid password
-    - When the user clicks the 'Sign Up' button
-    - Then the user should see 'Password should be 10 to 20 characters including uppercase and lowercase letters, numbers, and special characters' near the password field
-
-6.  - After the 'Sign up' page changes
-    - Given the user has filled out the fields with valid password and diffrent password on confirm password field
-    - When the user clicks the 'Sign Up' button
-    - Then the user should see 'Password is not same each other' near the confirm password field
-
-#### 2. 3. Add Business Information 
-
-**Actor**
-
-- Users who wants to add business information
-
-**Scenario**
-
-- 'Business information' box include business name field, representative's name field, business adress field, business phone number field and 'Submit' button.
-- The valid form of business name, representative's name, business address and business phone number:
+- 'Business information' box requires a set of information as below.
+-  Cafe name, business hour, business name, day-off period, phone number, address, name of representative person, business registeration number.
+- The valid form of business name, representative's name, business address, business registeration number and business phone number:
     - business name: A string of 1 to 20 characters including uppercase and lowercase alphabets or Korean letters, numbers, '~', '!', '@', '#', '$', '%', '^', '&', '[', ']', '(', ')', '/', '+', '-', '=' and '*'.
     - representative's name: A string of 2 to 4 Korean letters or 2 to 10 uppercase and lowercase alphabets including blank space(\s)
     - business adress: input as string type
-    - business phone number: (2\~3numbers)-(3\~4numbers)-(4numbers)
+    - business registration number : (3 digit int)-(2 digit int)-(5 digit int)
+    - phone number: (2\~3numbers)-(3\~4numbers)-(4numbers)
         
 **Acceptance Tests**
 
@@ -409,11 +354,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The user should see the following alert message: 'You can't add this business. Some information looks wrong.'
     - Then the user should remain in 'Add Business Information' page
 
-#### 2. 4. Cafe Open/Closed Toggle Switch
+#### 2. 2. Cafe Open/Closed Toggle Switch
 
 **Actor**
 
-- Users who want to close the cafe temporarily or resume business
+- *Cago Admin* user who want to close the cafe temporarily or resume business
 
 **Scenario**
 
@@ -430,11 +375,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The cafe is open and the user should not see the 'closed' mark
 
 
-#### 2. 5. Cafe Management Dashboard
+#### 2. 3. Cafe Management Dashboard for *Cago Admin*
 
 **Actor**
 
-- Users who want to manage the cafe information, reviews, board, and menus
+- *Cago Admin* user who wants to manage the cafe information, reviews, board, and menus
 
 **Scenario**
 
@@ -456,11 +401,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The user is redirected to 'Cafe menu' page
 
 
-#### 2. 6. Show the Preview of Cafe Information
+#### 2. 4. Show the Preview of Cafe Information
 
 **Actor**
 
-- Users who want to check the preview of cafe information
+- *Cago Admin* user who wants to check the preview of cafe information
     
 **Scenario**
 
@@ -469,11 +414,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 - 'Cafe statistics' box shows the number of entire orders, the number of entire reviews, and the number of likes. These are not modified by the users.
 
 
-#### 2. 7. Edit Cafe Introduction
+#### 2. 5. Edit Cafe Introduction
 
 **Actor**
 
-- Users who want to write or edit the cafe introduction
+- *Cago Admin* user who wants to write or edit the cafe introduction
 
 **Scenario**
 
@@ -490,11 +435,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
         - If the user does not confirm, the user should be able to resume modifying the introduction
 
 
-#### 2. 8. Edit business information
+#### 2. 6. Edit business information
 
 **Actor**
 
-- Users who want to edit the business information
+- *Cago Admin* user who wants to edit the business information
 
 **Scenario**
 
@@ -525,17 +470,17 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
         - If the user does not confirm, the user should be able to resume modifying the phone number
 
 
-#### 2. 9. Show the Entire Reviews 
+#### 2. 7. View Entire Reviews 
 
 **Actor**
 
-- Users who want to check the reviews
+- *Cago Admin* user who wants to check the reviews
 
 **Scenario**
 
 - When the user accesses the 'Cafe review' page, 'I like this point:' box, average ratings and review list box appear.
 
-#### 2. 10. Show Cafe Board Page and Edit Cafe Announcements
+#### 2. 8. Show Cafe Board Page and Edit Cafe Announcements
 
 **Actor**
 
@@ -558,7 +503,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
         - If the user does not confirm, the user should be able to resume modifying the announcement
 
 
-#### 2. 11. Leave a Comment to Announcements
+#### 2. 9. Leave Comments to Announcements
 
 **Actor**
 
@@ -581,11 +526,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 3.  - If the comment content textarea is empty, the 'add a comment' button should be disabled
 
 
-#### 2. 12. Display Entire Menu & Sold-out Toggle Switch
+#### 2. 10. Display Entire Menu & Sold-out Toggle Switch
 
 **Actor**
 
-- Users who want to check the menu or make some menu sold out
+- *Cago Admin* user who wants to check the menu or make some menu sold out
 
 **Scenario**
 
@@ -601,7 +546,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The user should not see the 'sold out' mark on the menu
 
 
-#### 2. 13. Add a Menu
+#### 2. 11. Add Menu
 
 **Actor**
 
@@ -626,9 +571,9 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 | **Sprint** | **Feature** |
 | --- | --- |
 | Sprint 2 | Create Project App, Deployment, Initial Setting |
-| Sprint 3 | [1.1. Sign In](#1-1-sign-in)<br>[1.2. Sign Up](#1-2-sign-up)<br>[1.3. Create Profile](#1-3-cafe-profile)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[2.1. Sign In (*Cago Admin*)](#2-1-sign-in)<br>[2.2. Sign Up (*Cago Admin*)](#2-2-sign-up)<br>[2.3. Add Business Information](#2-3-add-business-information)<br>[2.4. Cafe Open/Closed Toggle Switch](#2-4-cafe-openclosed-toggle-switch) <br>[2.5. Cafe Management Dashboard](#2-5-cafe-management-dashboard)<br>[2.6. Show the Preview of Cafe Information](#2-6-show-the-preview-of-cafe-information)<br>[2.7. Edit Cafe Introduction](#2-7-edit-cafe-introduction)<br>[2.8. Edit Business Information](#2-8-edit-business-information) | 
-| Sprint 4 | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br> [1.5. Cafe Detail View](#1-5-cafe-detail-view)<br>[1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br>[2.9. Show the Entire Reviews](#2-9-show-the-entire-reviews)<br>[2.12. Display Entire Menu & Sold-out Toggle Switch](#2-12-display-entire-menu--sold-out-toggle-switch)<br>[2.13. Add a Menu](#2-13-add-a-menu)| 
-| Sprint 5 | [1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.10. Show Cafe Board Page and Edit Cafe Announcements](#2-10-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.11. Leave a Comment to Announcements](#2-11-Leave-a-Comment-to-Announcements)|
+| Sprint 3 | [1.1. Sign up](#1-1-sign-up)<br>[1.2. Sign In](#1-2-sign-in)<br>[1.3. Create Customer Profile](#1-3-create-customer-profile)<br>[2.1. Add Business Information](#2-1-add-business-information)<br>[2.4. Show the Preview of Cafe Information](#2-4-show-the-preview-of-cafe-information) | 
+| Sprint 4 |  [1.5. Cafe Detail View](#1-5-cafe-detail-view)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br>[2.2. Cafe Open/Closed Toggle Switch](#2-2-cafe-openclosed-toggle-switch) <br>[2.5. Edit Cafe Introduction](#2-5-edit-cafe-introduction)<br>[2.6. Edit Business Information](#2-6-edit-business-information)<br>[2.7. View Entire Reviews](#2-7-view-entire-reviews)<br>[2.10. Display Entire Menu & Sold-out Toggle Switch](#2-10-display-entire-menu--sold-out-toggle-switch)<br>[2.11. Add Menu](#2-11-add-menu)| 
+| Sprint 5 | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br>[1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.3. Cafe Management Dashboard](#2-3-cafe-management-dashboard)<br>[2.8. Show Cafe Board Page and Edit Cafe Announcements](#2-10-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.9. Leave Comments to Announcements](#2-11-Leave-Comments-to-Announcements)|
 
 ## User Interface Requirements
 
