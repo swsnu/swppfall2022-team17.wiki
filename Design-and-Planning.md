@@ -60,7 +60,7 @@ The web server runs open-source React web framework Next.js, and the web applica
 #### /auth/login
 
 - `RequireLogout`
-- `LoginForm`: Form which two fields: `email` and `password`. Submit to `POST /auth/login/`.
+- `LoginForm`: Form which has two fields: `email` and `password`. Submit to `POST /auth/login/`.
 - A link to /auth/signup, preserving the query parameters.
 
 #### /create-profile
