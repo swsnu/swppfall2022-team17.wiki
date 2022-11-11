@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 1.0 | 10-14-2022 | initial version |
 | 1.1 | 10-29-2022 | modify&add some spec <br> modify sprint plan |
-| 1.2 | 11-11-2022 | modify sprint plan& edit features |
+| 1.2 | 11-12-2022 | modify sprint plan& edit features |
 
 
 ### Team Information
