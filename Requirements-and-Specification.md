@@ -104,9 +104,12 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - Then the user should see 'Password should be 10 to 20 characters including uppercase and lowercase letters, numbers, and special characters' near the password field
 
 7.  - After the 'Sign up' page changes
-    - Given the user has filled out the fields with valid password and diffrent password on confirm password field
+    - Given the user has filled out the fields with valid password and different password on confirm password field
     - When the user clicks the 'Sign Up' button
     - Then the user should see 'Password is not same each other' near the confirm password field
+
+**Changes**
+1. Sign up for *Cago Admin* users is integrated in this section(by 11/12).
 
 #### 1. 2. Sign In
 
@@ -159,6 +162,9 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 6.  - When the user clicks the 'Sign Up' button
     - The user is redirected to 'Sign up' page
 
+**Changes**
+1. Sign in for *Cago Admin* users is integrated in this section and will be distinguished by query selector(by 11/12). 
+
 
 #### 1. 3. Create Customer Profile
 
@@ -168,7 +174,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
-- When the user accesses the 'Create profile' page, 'Create profile' box appears.
+- When the user accesses the 'Create Customer Profile' page, 'Create profile' box appears.
 - 'Create profile' box includes display name field and 'Upload Profile Image' button, 'Create' button with te default profile image.
 - Before the user uploads profile image, 'Upload Profile Image' button shows basic image.
 - When the user click 'Upload Profile Image' button, the user can choose images to upload.
@@ -177,16 +183,19 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Acceptance Tests**
 
-1.  - Given name which doesn't exist in 'Customer profile' database and does not upload Profile image and click 'Create' button.
+1.  - Given name which doesn't exist in 'Customer Profile' database and does not upload Profile image and click 'Create' button.
     - The user is redirected to 'Cafes' page.
 
-2. - Given name which doesn't exist in 'Customer profile' database and user uploaded him or her own profile image. 
+2. - Given name which doesn't exist in 'Customer Profile' database and user uploaded him or her own profile image. 
     - Upload profile image is shown. 
     - The user is redirected to 'Cafes' page. 
 
 3.  - Given name which exists in 'Customer profile' database and click 'Create' button.
     - The user should see 'already existing name' near the display name field.
-    - The user stay in 'Create profile' page.
+    - The user stay in 'Create Customer Profile' page.
+
+**Changes**
+1. Manager Profile for *Cago Admin* is excluded, therefore customer profile would be the only profile(by 11/12). 
 
 #### 1. 4. Suggested Cafe on a map and the Suggestion Criteria List
 
@@ -220,14 +229,14 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 **Scenario**
 
 - When the user clicks the cafe icon, a brief summary of cafe pops up. This brief information should include the name of cafe, address and phone number.
-- If the user wants to know more detailed information, click the 'more' button to be redirected to the 'Cafe dashboard' page.
+- If the user wants to know more detailed information, click the 'more' button to be redirected to the 'Cafe' page.
 
 **Acceptance Tests**
 
 1.  - When the user clicks the cafe icon
     - The brief detail should pop up, and the user should see a summary about the cafe and 'more' button.
     - When the user clicks the 'more' button
-    - The user is redirected to corresponding 'Cafe dashboard' page
+    - The user is redirected to corresponding 'Cafe' page
 
 2.  - When the user clicks the cafe icon
     - The brief detail should pop up, and the user should see a summary about the cafe and 'more' button.
@@ -243,8 +252,8 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
--  When the user accesses the 'Cafe dashboard' page, following tabs would appear: 'Cafe information', 'Cafe review', 'Cafe menu', and 'Cafe board'. For default, 'Cafe menu' is shown.
-- In the 'Cafe information' tab, users can get information about the cafe consistf of cafe introduction, business information, crowdedness, and statistics.
+-  When the user accesses the 'Cafe' page, following tabs would appear: 'Cafe information', 'Cafe review', 'Cafe menu', and 'Cafe board'. For default, 'Cafe menu' is shown.
+- In the 'Cafe information' tab, users can get information about the cafe consists of cafe introduction, business information, crowdedness, and statistics.
 - 'Statistics' box shows the number of entire orders, the number of reviews, and the number of likes.
 
 **Acceptance Tests**
@@ -288,7 +297,9 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
-- There are categorized menu which are set by the cafe manager using *Cago Admin*.
+- When the user clicks the 'cafe menu' tab, he or she accesses to 'cafe menu'
+- Categorized menu which is set by the cafe manager using *Cago Admin* will appear. 
+
 
 **Acceptance Tests**
 
@@ -304,8 +315,8 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
     
-- There are announcements written by the cafe manager using the *Cago Admin* and 'comments' button.
 - When the user clicks the 'comments' button, the user can see the comments left by other *Cago* users and can leave a comment.
+- Announcements written by the cafe manager using the *Cago Admin* and 'comments' button will appear.
 
 **Acceptance Tests**
 
@@ -334,12 +345,13 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
+- When *Cago Admin* user clicks the 'register cafe' button in admin dashboard, user is redirected to 'register cafe' page. 
 - 'Business information' box requires a set of information as below.
--  Cafe name, business hour, business name, day-off period, phone number, address, name of representative person, business registeration number.
-- The valid form of business name, representative's name, business address, business registeration number and business phone number:
+-  Cafe name, business hour, business name, day-off period, phone number, address, name of representative person, business registration number.
+- The valid form of business name, representative's name, business address, business registration number and business phone number:
     - business name: A string of 1 to 20 characters including uppercase and lowercase alphabets or Korean letters, numbers, '~', '!', '@', '#', '$', '%', '^', '&', '[', ']', '(', ')', '/', '+', '-', '=' and '*'.
     - representative's name: A string of 2 to 4 Korean letters or 2 to 10 uppercase and lowercase alphabets including blank space(\s)
-    - business adress: input as string type
+    - business address: input as string type
     - business registration number : (3 digit int)-(2 digit int)-(5 digit int)
     - phone number: (2\~3numbers)-(3\~4numbers)-(4numbers)
         
@@ -349,10 +361,14 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - When the user clicks the 'Submit' button
     - The user should be redireted to 'Dashboard' page
 
-2.  - Given the user has filled out any fields imporperly
+2.  - Given the user has filled out any fields improperly
     - When the user clicks the 'Submit' button
     - The user should see the following alert message: 'You can't add this business. Some information looks wrong.'
     - Then the user should remain in 'Add Business Information' page
+
+**Change**
+1. Required information is updated(by 11/12).
+2. 'Register Cafe' page accessing process has been changed(by 11/12).
 
 #### 2. 2. Cafe Open/Closed Toggle Switch
 
@@ -375,11 +391,11 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The cafe is open and the user should not see the 'closed' mark
 
 
-#### 2. 3. Cago management Dashboard for *Cago Admin*
+#### 2. 3. *Cago* management Dashboard for *Cago Admin*
 
 **Actor**
 
-- *Cago Admin* user who wants to manage the cafe information, reviews, board, and menus
+- *Cago Admin* user who wants to manage the cafe information, reviews, board, and menu.
 
 **Scenario**
 
@@ -432,7 +448,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - If the user clicks confirm button, then the user should see the new introduction
     - If the user clicks cancel button, then the user should see the previous introduction
     - If the user clicks cancel button after modifying the introduction, then the user should be asked to confirm the discard of changes before the user see the previous introduction
-        - If the user does not confirm, the user should be able to resume modifying the introduction
+    - If the user does not confirm, the user should be able to resume modifying the introduction
 
 
 #### 2. 6. Edit business information
@@ -582,5 +598,8 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 | Sprint 3 | [1.1. Sign up](#1-1-sign-up)<br>[1.2. Sign In](#1-2-sign-in)<br>[1.3. Create Customer Profile](#1-3-create-customer-profile)<br>[2.1. Add Business Information](#2-1-add-business-information)<br>[2.4. Show the Preview of Cafe Information](#2-4-show-the-preview-of-cafe-information) | 
 | Sprint 4 |  [1.5. Cafe Detail View](#1-5-cafe-detail-view)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br>[2.2. Cafe Open/Closed Toggle Switch](#2-2-cafe-openclosed-toggle-switch) <br>[2.5. Edit Cafe Introduction](#2-5-edit-cafe-introduction)<br>[2.6. Edit Business Information](#2-6-edit-business-information)<br>[2.7. Add Menu](#2-7-add-menu)<br>[2.8. View Entire Reviews](#2-8-view-entire-reviews)<br>[2.11. Edit Menu & Sold-out Toggle Switch](#2-10-edit-menu--sold-out-toggle-switch)<br>| 
 | Sprint 5 | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br>[1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.3. Cafe Management Dashboard](#2-3-cafe-management-dashboard)<br>[2.9. Show Cafe Board Page and Edit Cafe Announcements](#2-9-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.10. Leave Comments to Announcements](#2-10-Leave-Comments-to-Announcements)|
+
+**Changes**
+1. Functional implementation of cafe information and admin dashboard is postponed to sprint 4 from sprint 3
 
 ## User Interface Requirements
