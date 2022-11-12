@@ -4,18 +4,18 @@
 
 ### Document Revision History
 
-| **Version** | **MM-DD-YYYY** | **Comment** |
-| --- | --- | --- |
-| 1.0 | 10-14-2022 | initial version |
-| 1.1 | 10-29-2022 | modify&add some spec <br> modify sprint plan |
-| 1.2 | 11-12-2022 | modify sprint plan & edit features |
+| **Version** | **MM-DD-YYYY** | **Comment**                                  |
+| ----------- | -------------- | -------------------------------------------- |
+| 1.0         | 10-14-2022     | initial version                              |
+| 1.1         | 10-29-2022     | modify&add some spec <br> modify sprint plan |
+| 1.2         | 11-12-2022     | modify sprint plan & edit features           |
 
 ## Changelog
 
 ### Sprint 3
-- Sign up and sign in features for *Cago Admin* is excluded and integrated into *Cago* sign up and sign in feature. Redirection of quary parameter will handle between two.
--  Manager Profile for *Cago Admin* is excluded, therefore customer profile only exists.
--  Functional implementation of **1.6**  Cafe information, **2.2** Cafe open/closed toggle switch, and **2.3** Admin dashboard is postponed to sprint 4 from sprint 3.
+- Sign up and sign in features for *Cago Admin* is excluded and integrated into *Cago* sign up and sign in feature. Redirection from query parameter will handle between two.
+-  Manager Profile for *Cago Admin* is excluded, therefore only customer profile exists.
+-  Functional implementation plan updated.
 - 'Register Cafe' page's requiring information is updated and accessing process has been changed.
 - Editing/updating function is added on 'Menu', 'Comment' and 'Article'.
 - Deleting function is added on 'Menu', 'Comment' and 'Article'.
@@ -26,12 +26,12 @@
 
 ### Team Information
 
-| **Name** | **Student ID** | **Github username** |
-| --- | --- | --- |
-| Choi Joonwoo | 2020-17316 | askrid |
-| Jeon Hyeongmin | 2020-12228 | jhm1313 |
-| Oh Jinho | 2017-18444 | ozeeeno |
-| Park Jihyeong | 2017-11393 | ImPJH |
+| **Name**       | **Student ID** | **Github username** |
+| -------------- | -------------- | ------------------- |
+| Choi Joonwoo   | 2020-17316     | askrid              |
+| Jeon Hyeongmin | 2020-12228     | jhm1313             |
+| Oh Jinho       | 2017-18444     | ozeeeno             |
+| Park Jihyeong  | 2017-11393     | ImPJH               |
 
 ---
 
@@ -221,7 +221,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 - When the user accesses 'Main' page, the user's surroundings map and the icons of nearby cafes appear.
 - If the user wants to change the criterion of suggestion, click another option the 'suggestion criteria list'.
 - Suggest criteria are based on the congestion level which is automatically measured or the reviews' type of each cafe. Reviews' types would be defined as 'Good tastes', 'Good service', 'Good mood', 'Crowdedness', etc. chosen by customers who actually have visited the cafe.
- 
+
 
 **Acceptance Tests**
 
@@ -293,15 +293,14 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 1.  - Given the user is on 'Cafe review' tab
     - The user should see the ranking table of “I like this point: “, average ratings of the cafe, reviews, and 'Write a Review' button
 
-2.
-    - When the user clicks 'Write a Review' button
-    - A certification window pops up, and the user should upload a picture of receipt
-    - After certification, the user can write a new review
-    - If the user clicks the confirm button, the user should see the new review.
-    - If the user clicks the cancel button, review is not added.
-    - If the user clicks the cancel button after entering some contents, the user should be asked to confirm the discard of contents.
-    - If the user clicks the 'like' button once already clicked, 'like' is deactivated.
-    - If the user does not confirm, the user should be able to resume writing the review
+2. - When the user clicks 'Write a Review' button
+   -  A certification window pops up, and the user should upload a picture of receipt
+   -  After certification, the user can write a new review
+   - If the user clicks the confirm button, the user should see the new review.
+   -  If the user clicks the cancel button, review is not added.
+   -  If the user clicks the cancel button after entering some contents, the user should be asked to confirm the discard of contents.
+   -  If the user clicks the 'like' button once already clicked, 'like' is deactivated.
+   -  If the user does not confirm, the user should be able to resume writing the review
 
 
 #### 1. 8. Cafe Menu Tab
@@ -361,15 +360,10 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 **Scenario**
 
 - When *Cago Admin* user clicks the 'register cafe' button in admin dashboard, user is redirected to 'register cafe' page. 
+- User can select one's cafe on the map with an address search box.
 - 'Business information' box requires a set of information as below.
--  Cafe name, business hour, business name, day-off period, phone number, address, name of representative person, business registration number.
-- The valid form of business name, representative's name, business address, business registration number and business phone number:
-    - business name: A string of 1 to 20 characters including uppercase and lowercase alphabets or Korean letters, numbers, '~', '!', '@', '#', '$', '%', '^', '&', '[', ']', '(', ')', '/', '+', '-', '=' and '*'.
-    - representative's name: A string of 2 to 4 Korean letters or 2 to 10 uppercase and lowercase alphabets including blank space(\s)
-    - business address: input as string type
-    - business registration number : (3 digit int)-(2 digit int)-(5 digit int)
-    - phone number: (2\~3numbers)-(3\~4numbers)-(4numbers)
-        
+-  Cafe name, phone number, address, business registration number.
+
 **Acceptance Tests**
 
 1.  - Given the user has filled out all fields properly
@@ -404,7 +398,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The cafe is open and the user should not see the 'closed' mark
 
 
-#### 2. 3. Cafe management Dashboard for *Cago Admin*
+#### 2. 3. Cafe Management Dashboard
 
 **Actor**
 
@@ -438,7 +432,8 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 **Actor**
 
 - *Cago Admin* user who wants to check the preview of cafe information
-    
+  
+
 **Scenario**
 
 - When the user accesses the 'Cafe information' page, 'Cafe introduction' box, 'Business information' box, and 'Cafe statistics' box appear.
@@ -456,7 +451,8 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 - When the user clicks the 'edit' button of the 'Cafe introduction' box, the textarea pops and the user can write or edit the introduction.
 - After writing the introduction, click the 'confirm' button to save the change or 'cancel' button to cancel the change.
-     
+  
+
 **Acceptance Tests**
 
 1.  - When the user clicks the button to modify the cafe introduction
@@ -485,42 +481,49 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - If the user clicks confirm button, then the user should see the new business hours
     - If the user clicks cancel button, then the user should see the previous business hours
     - If the user clicks cancel button after modifying the business hours, then the user should be asked to confirm the discard of changes before the user see the previous business hours
-        - If the user does not confirm, the user should be able to resume modifying the business hours
+    - If the user does not confirm, the user should be able to resume modifying the business hours
 
 2.  - When the user clicks the button to modify the day-off
     - And the user set the new day-off
     - If the user clicks confirm button, then the user should see the new day-off
     - If the user clicks cancel button, then the user should see the previous day-off
     - If the user clicks cancel button after modifying the day-off, then the user should be asked to confirm the discard of changes before the user see the previous day-off
-        - If the user does not confirm, the user should be able to resume modifying the day-off
+    - If the user does not confirm, the user should be able to resume modifying the day-off
 
 3.  - When the user clicks the button to modify the phone number
     - And the user set the new phone number
     - If the user clicks confirm button, then the user should see the new phone number
     - If the user clicks cancel button, then the user should see the previous phone number
     - If the user clicks cancel button after modifying the phone number, then the user should be asked to confirm the discard of changes before the user see the previous phone number
-        - If the user does not confirm, the user should be able to resume modifying the phone number
+    - If the user does not confirm, the user should be able to resume modifying the phone number
 
-
-#### 2. 7. Add Menu
+#### 2. 7. Edit Menu
 
 **Actor**
 
-- *Cago Admin* user who wants to add a menu.
+- *Cago Admin* user who wants to edit the menu.
 
 **Scenario**
 
-- When the user clicks the 'add' button of the cafe menu box, a pop-up page is shown.
-- Users can input the name of the menu and picture of the menu, and select the category.
+- When the user accesses the 'Cafe menu' page, 'Cafe menu' box for each item appears.
+- User can get to 'configure' stage by clicking the 'configure' button.
+- User can update the name, image and category of the item.
+- User can delete certain items.
 
 **Acceptance Tests**
 
-1.  - When the user clicks the button to add a menu
-    - And the user sets a menu information
-    - If the user clicks confirm button, then the user should see the new menu
-    - If the user clicks cancel button, then the user should see the previous menu
-    - If the user clicks cancel button after modifying the menu, then the user should be asked to confirm the discard of changes before the user see the previous menu
-        - If the user does not confirm, the user should be able to resume modifying the menu
+1.  - Given the current page is in 'configure' stage.
+    - When the user clicks the 'add' button.
+    - When the user fill in the form to add a menu and submit.
+    - Then the menu is added to the cafe.
+2.  - Given the current page is in 'configure' stage.
+    - Given there is a menu displayed in the current page.
+    - When the user click the 'delete' button.
+    - Then the item disappears from the menu.
+3.  - Given the current page is in 'configure' stage.
+    - Given there is a menu displayed in the current page.
+    - When the user fill in the form to edit a menu and submit.
+    - Then the menu is updated.
 
 #### 2. 8. View Entire Reviews 
 
@@ -532,7 +535,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 - When the user accesses the 'Cafe review' page, 'I like this point:' box, average ratings and review list box appear.
 
-#### 2. 9. Show Cafe Board Page and Edit Cafe articles
+#### 2. 9. Show Cafe Board Page and Edit Cafe Articles
 
 **Actor**
 
@@ -553,8 +556,10 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - If the user clicks confirm button, then the user should see the new article.
     - If the user clicks cancel button, then the user should see the previous article
     - If the user clicks cancel button after modifying the article, then the user should be asked to confirm the discard of changes before the user see the previous article
-        - If the user does not confirm, the user should be able to resume modifying the article
-    - Given the user accesses to the existing article's textarea and edit
+    - If the user does not confirm, the user should be able to resume modifying the article
+
+2.  - Given the user accesses to the existing article's textarea and edit
+
     - If the user clicks 'edit' button, changed article should be displayed.
     - If the user clicks 'delete' button, the arcicle should be disappeared. 
 
@@ -591,37 +596,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 5.  - If the comment content textarea is empty, the 'add a comment' button should be disabled
 
-
-#### 2. 11. Edit Menu & Sold-out Toggle Switch
-
-**Actor**
-
-- *Cago Admin* user who wants to edit the menu or display certain menu as sold-out.
-
-**Scenario**
-
-- When the user accesses the 'Cafe menu' page, 'Cafe menu' box for each item appears.
-- If some items are out of stock, user can toggle the switch to block the reservation.
-- When the user wants to edit 'Cafe menu', click each certain item and the detail page pops up.
-- User can update the name, image and category of the item.
-- User can delete certain items.
-
-**Acceptance Tests**
-
-1.  - When the user toggle the switch to 'on'
-    - The user should see the 'sold out' mark on the menu
-
-2.  - When the user toggle the switch to 'off'
-    - The user should not see the 'sold out' mark on the menu
-
-3. - When the user clicks each item
-   - The detail page pops up.
-   - When the user clicks the 'add' button, change should be reflected. 
-
-4. - When the user clicks 'delete' butoon for each item
-   - That item disappears from the menu.
-
-#### 2. 12. Managing cafe images.
+#### 2. 11. Managing Cafe Images
 
 **Actor**
 
@@ -635,24 +610,28 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Acceptance Tests**
 
-- Given the user is at admin management dashboard page.
-- When the user clicks 'pictures' button, modal pops up for image uploading.
-- Given the user is at picture uploading modal.
-- When the user clicks 'add' button, user can add images of cafe. 
-- Given the images already displayed in current page.
-- When the user clicks 'delete' button, that image disappears from the page. 
-- When the user clicks 'choose as a main image' button, that image will be the main image displyed for this cafe.
+1. - Given the user is at managing cafe images page.
+    - When the user clicks 'add' button.
+    - Then user should be able to upload an image.
+
+2. - Given the images already displayed in the current page.
+    - When the user clicks 'delete' button.
+    - Then the image disappears from the page. 
+
+3. - Given the images already displayed in the current page.
+
+    - When the user clicks 'choose as a main image' button.
+    - Then the image would be the main image of the cafe.
 
 
 ### Sprint Plan
 
-| **Sprint** | **Feature** |
-| --- | --- |
-| Sprint 2 | Create Project App, Deployment, Initial Setting |
-| Sprint 3 | [1.1. Sign up](#1-1-sign-up)<br>[1.2. Sign In](#1-2-sign-in)<br>[1.3. Create Customer Profile](#1-3-create-customer-profile)<br>[2.1. Add Business Information](#2-1-add-business-information)<br>[2.4. Show the Preview of Cafe Information](#2-4-show-the-preview-of-cafe-information) | 
-| Sprint 4 |  [1.5. Cafe Detail View](#1-5-cafe-detail-view)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br>[2.2. Cafe Open/Closed Toggle Switch](#2-2-cafe-openclosed-toggle-switch) <br>[2.3. Cafe Management Dashboard](#2-3-cafe-management-dashboard)<br>[2.5. Edit Cafe Introduction](#2-5-edit-cafe-introduction)<br>[2.6. Edit Business Information](#2-6-edit-business-information)<br>[2.7. Add Menu](#2-7-add-menu)<br>[2.8. View Entire Reviews](#2-8-view-entire-reviews)<br>[2.11. Edit Menu & Sold-out Toggle Switch](#2-10-edit-menu--sold-out-toggle-switch)<br>| 
-| Sprint 5 | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br>[1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.9. Show Cafe Board Page and Edit Cafe Announcements](#2-9-show-cafe-board-page-and-edit-cafe-announcements)<br>[2.10. Leave Comments to Announcements](#2-10-Leave-Comments-to-Announcements)|<br>[2.12. Managing cafe images](#2-12-managing-cafe-images)|
-
+| **Sprint** | **Feature**                                                  |
+| ---------- | ------------------------------------------------------------ |
+| Sprint 2   | Create Project App, Deployment, Initial Setting              |
+| Sprint 3   | [1.1. Sign up](#1-1-sign-up)<br>[1.2. Sign In](#1-2-sign-in)<br>[1.3. Customer Profile](#1-3-customer-profile) |
+| Sprint 4   | [1.4. Suggested Cafe on a map and the Suggestion Criteria List](#1-4-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br/>[1.5. Cafe Detail Modal](#1-5-cafe-detail-modal)<br>[1.6. Cafe Information Tab](#1-6-cafe-information-tab)<br>[2.1. Register Cafe](#2-1-register-cafe)<br/>[2.2. Cafe Open/Closed Toggle Switch](#2-2-cafe-openclosed-toggle-switch) <br>[2.3. Cafe Management Dashboard](#2-3-cafe-management-dashboard)<br>[2.4. Show the Preview of Cafe Information](#2-4-show-the-preview-of-cafe-information)<br>[2.5. Edit Cafe Introduction](#2-5-edit-cafe-introduction)<br>[2.6. Edit Business Information](#2-6-edit-business-information) |
+| Sprint 5   | [1.7. Cafe Review Tab](#1-7-cafe-review-tab)<br/>[1.8. Cafe Menu Tab](#1-8-cafe-menu-tab)<br/>[1.9. Cafe Board Tab](#1-9-cafe-board-tab)<br>[2.7. Edit Menu](#2-7-edit-menu)<br/>[2.8. View Entire Reviews](#2-8-view-entire-reviews)<br/>[2.9. Show Cafe Board Page and Edit Cafe Articles](#2-9-show-cafe-board-page-and-edit-cafe-articles)<br>[2.10. Leave Comments to Articles](#2-10-leave-comments-to-articles)<br>[2.11. Managing Cafe Images](#2-11-managing-cafe-images) |
 
 
 ## User Interface Requirements
