@@ -162,23 +162,21 @@ The web server runs open-source React web framework Next.js, and the web applica
 |                 | DELETE     | /cafe-images/:image_id/        | Delete cafe image                          |
 | Like            | POST       | /like/                         | Like cafe                                  |
 |                 | DELETE     | /like/                         | Cancel liked cafe                          |
-| Menu            | GET        | /menus/?cafe_id                | List cafe menus                            |
-|                 | GET        | /menus/:menu_id/               | Retrieve cafe menu                         |
+| CafeMenu        | GET        | /menus/?cafe_id                | List cafe menus                            |
 |                 | POST       | /menus/                        | Create cafe menu                           |
 |                 | PUT/PATCH  | /menus/:menu_id/               | Update cafe menu                           |
 |                 | DELETE     | /menus/:menu_id/               | Delete cafe menu                           |
 | Review          | GET        | /reviews/?cafe_id              | List cafe reviews                          |
-|                 | GET        | /reviews/:review_id/           | Retrieve cafe review                       |
 |                 | POST       | /reviews/                      | Add cafe review                            |
 |                 | DELETE     | /reviews/:review_id/           | Delete cafe review                         |
 | BoardArticle    | GET        | /board/?cafe_id                | List cafe board articles                   |
 |                 | GET        | /board/:article_id/            | Retrieve cafe board article                |
 |                 | POST       | /board/                        | Post cafe board article                    |
-|                 | PUT/PATCH  | /board/:article_id/            | Partial update cafe board article          |
+|                 | PUT/PATCH  | /board/:article_id/            | Update cafe board article          |
 |                 | DELETE     | /board/:article_id/            | Delete cafe board article                  |
 | BoardComment    | GET        | /comments/?article_id          | List comments on article                   |
 |                 | POST       | /comments/                     | Create comment                             |
-|                 | PUT/PATCH  | /comments/:comment_id/         | Partial update comment                     |
+|                 | PUT/PATCH  | /comments/:comment_id/         | Update comment                     |
 |                 | DELETE     | /comments/:comment_id/         | Delete comment                             |
 
 ### API Details
