@@ -9,8 +9,12 @@
 | 1.0         | 10-14-2022     | initial version                              |
 | 1.1         | 10-29-2022     | modify&add some spec <br> modify sprint plan |
 | 1.2         | 11-12-2022     | modify sprint plan & edit features           |
+| 1.3         | 11-26-2022     | edit features (cafes page)                   |
 
 ## Changelog
+
+### Sprint 4
+- Added the 'renew' button and its explanation to the 'Cafes' page.
 
 ### Sprint 3
 - Deleted sign up and sign in features for *Cago Admin* and integrated them into *Cago* sign up and sign in feature. Redirection from query parameter will handle between two.
@@ -210,9 +214,10 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
-- When the user accesses 'Main' page, the user's surroundings map and the markers of nearby cafes appear.
+- When the user accesses 'Cafes' page, the user's surroundings map and the markers of nearby cafes appear.
 - If the user wants to change the criterion of suggestion, click another option the 'suggestion criteria list'.
 - Suggest criteria are based on the congestion level which is automatically measured or the reviews' type of each cafe. Reviews' types would be defined as 'Good tastes', 'Good service', 'Good mood', 'Crowdedness', etc. chosen by customers who actually have visited the cafe.
+- Users can renew the list of cafes by clicking 'renew' button on the map. If users click the button after changing the center of the map by dragging, the location of the user is changed to the center of the map.
 
 **Acceptance Tests**
 
@@ -222,7 +227,13 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 2.  - Given the signed in user is at the 'Cafes' page.
     - When the user clicks any button in 'suggestion criteria list'.
-    - The highlighted markers change according to the changed criterion.
+    - Then the highlighted markers change according to the changed criterion.
+
+3.  - Given the signed in user is at the 'Cafes' page.
+    - When the user drags the map.
+    - Then the user can change the location.
+    - When the user clicks the 'renew' button.
+    - Then the cafe list changes according to the changed location.
     
 #### 2. 3. Cafe Detail Overlay 
 
