@@ -632,7 +632,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 | **Sprint** | **Feature**                                                  |
 | ---------- | ------------------------------------------------------------ |
 | Sprint 2   | Create Project App, Deployment, Initial Setting              |
-| Sprint 3   | [1.1. Sign Up](#1-1-sign-up)<br>[1.2. Sign In](#1-2-sign-in)<br>[2.1. Cretae Profile](#2-1-create-profile) |
+| Sprint 3   | [1.1. Sign Up](#1-1-sign-up)<br>[1.2. Sign In](#1-2-sign-in)<br>[2.1. Create Profile](#2-1-create-profile) |
 | Sprint 4   | [2.2. Suggested Cafe on a map and the Suggestion Criteria List](#2-2-suggested-cafe-on-a-map-and-the-suggestion-criteria-list)<br>[2.3. Cafe Detail Overlay](#2-3-cafe-detail-overlay)<br>[2.4. Cafe Information Page](#2-4-cafe-information-page)<br>[3.1. Register Cafe](#3-1-register-cafe)<br>[3.2. Cafe Open/Closed Toggle Switch](#3-2-cafe-openclosed-toggle-switch) <br>[3.3. Cafe Management Dashboard](#3-3-cafe-management-dashboard)<br>[3.4. Show the Preview of Cafe Information](#3-4-show-the-preview-of-cafe-information)<br>[2.5. Edit Cafe Introduction](#3-5-edit-cafe-introduction)<br>[3.6. Edit Business Information](#3-6-edit-business-information) |
 | Sprint 5   | [2.5. Cafe Review Page](#2-5-cafe-review-page)<br>[2.6. Cafe Menu Page](#2-6-cafe-menu-page)<br>[2.7. Cafe Board Page](#2-7-cafe-board-page)<br>[3.7. Edit Menu](#3-7-edit-menu)<br>[3.8. Show Entire Reviews](#3-8-show-entire-reviews)<br>[3.9. Show Admin Cafe Board Page and Post/Edit/Delete Cafe Articles](#3-9-show-admin-cafe-board-page-and-post/edit/delete-cafe-articles)<br>[3.10. Leave Comments to Articles](#3-10-leave-comments-to-articles)<br>[3.11. Managing Cafe Images](#3-11-managing-cafe-images) |
 
