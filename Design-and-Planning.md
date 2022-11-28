@@ -7,6 +7,7 @@
 | ----------- | -------------- | -------------------- |
 | 1.0         | 10-29-2022     | Initial version      |
 | 1.1         | 11-12-2022     | Updated for sprint 3 |
+| 1.2         | 11-26-2022     | Updated for sprint 4 |
 
 ## Changelog
 
@@ -19,6 +20,19 @@
 - Added "API Details" section.
 - Added "Subteams" section in "Implementation Plan" section.
 - Updated "Plan Table" and added "Dependencies" column.
+
+### Sprint 4
+
+- "Frontend Details" is extended.
+    - "/cafes"
+    - "/admin/dashboard"
+    - "/admin/register-cafe"
+    - "/admin/register-dashboard/[cafe_id]"
+- Implementation Plan
+    - "Cago admin header" is changed from 'partial' to completed.
+    - "/cafes", "admin/register-cafe", and "/admin/dashboard" are completed.
+    - "/admin/dashboard/:id" is partialy completed.
+    - "/cafes/:id/info" and "/admin/dashboard/:id/info" are delayed to sprint 5.
 
 ## System Architecture
 
@@ -72,6 +86,11 @@ The web server runs open-source React web framework Next.js, and the web applica
 #### /cafes
 
 - `RequireProfile`: Render only if the user is logged out, or has a profile. If not redirect to /create-profile with `redirect` query paramter set to the current page.
+- CafeMaps
+    - KakaoMap : Dynamically load Kakao maps script, then create 'Map' object to represent the map displayed on the browser. Using the browser's Geolocation API, get the devices' location and set it as an initially the map is centered at the current location. Also provides various callbacks: onClick, onCenterChange, onCreate,
+onCurrentLocationChange. When displayCurrentLocation is set, the red marker is displayed at the current location on the map.
+    - CafeOverlay : Overlay to show when the marker of a cafe is selected. Displays address and phone number for unmanaged cafes, and for managed cafes its representative image, crowdedness, and '자세히' button is displayed additionaly. Crowdedness is represeneted in progress bar with 3 discrete steps. '자세히' button redirects to "/cafes/[cafe_id]/info" page.
+    - 'GET /cafes/?location' is called here.The cafe listing is based on 'cafeSearchCenter'. Initially it is set to the current location, and if the user clicks "다시 검색하기" button it is set to the current center of the map. Then refetch the cafes list, and display its marker on the map. Red marker and gray marker respectively represent managed cafe and unmanaged cafe. If the marker is clicked, the center of the map is moved to properly position the corresponding CafeOverlay.
 
 #### /cafes/[cafe_id]/info
 
@@ -100,14 +119,22 @@ The web server runs open-source React web framework Next.js, and the web applica
 #### /admin/dashboard
 
 - `RequireLogin`
+- `CafeSummary` : Displays name, phone number, and address of the cafe. Also includes
+- `CafeToggleSwitch` which is a button that mutates the current cafe's 'force_closed' state. 
+- 'GET /cafes/?manager' is used here. For each cafe in the list, displays corresponding `CafeSummary` row-wise.
 
 #### /admin/register-cafe
 
 - `RequireLogin`
+- `KakaoMap`
+- `RegisterCafeForm` : There are address, registration number, name, and phone number field. User can search cafes by the address. Using Kakao maps API's geocoding and place search (by category), a list of cafes near the address is fetched and the center of the map is moved to the first cafe found. The black markers are displayed for the searched cafes. Initially a cafe is selected after a search, and user can select other cafes by clicking the markers. On select, the name and phone number fields are automatically filled. Submission is sent to 'POST /cafes/'.
+
 
 #### /admin/dashboard/[cafe_id]
 
 - `RequireLogin`
+- Cafe images and introduction are fetched from 'GET /cafes/:cafe_id'. Board articles, reviews, and menu are fetched respectively from 'GET /board/?cafe_id', 'GET /reviews/?cafe_id', and 'GET /menus/?cafe_id'. Information boxes are placed in grid, and the number of the columns are responsive to the screen.
+
 
 #### /admin/dashboard/[cafe_id]/info
 
@@ -201,13 +228,13 @@ Designing User Interface with Figma based on design diagrams will be also conduc
 |   1   | /auth/login                                    | Sign in                                    |       4        |     3      |      1      |        -         |      O      |
 |   2   | /auth/signup                                   | Signup                                     |       4        |     3      |      1      |        -         |      O      |
 |   3   | /cafes/\*                                      | Cago header                                |       1        |     3      |      2      |        5         | O (partial) |
-|   4   | /admin/dashboard/\*                            | Cago admin header                          |       1        |     3      |      2      |        -         | O (partial) |
+|   4   | /admin/dashboard/\*                            | Cago admin header                          |       1        |     3      |      2      |        -         |      O      |
 |   5   | /create-profile                                | Create customer profile                    |       1        |     3      |      1      |       1, 2       |      O      |
-|   6   | /cafes                                         | Get cafes and each details on a map        |       4        |     4      |      1      |        -         |      X      |
-|   7   | /admin/register-cafe                           | Register cafe                              |       4        |     4      |      1      |     1, 2, 6      |      X      |
-|   8   | /admin/dashboard                               | Get managing cafes                         |       2        |     4      |      2      |     1, 2, 6      |      X      |
-|   9   | /admin/dashboard/:id                           | Get overall summary of a cafe              |       2        |     4      |      2      |     1, 2, 6      |      X      |
-|  10   | /cafes/:id/info, /admin/dashboard/:id/info     | Get/edit cafe information                  |       2        |     4      |      2      |     1, 2, 6      |      X      |
+|   6   | /cafes                                         | Get cafes and each details on a map        |       4        |     4      |      1      |        -         |      O      |
+|   7   | /admin/register-cafe                           | Register cafe                              |       4        |     4      |      1      |     1, 2, 6      |      O      |
+|   8   | /admin/dashboard                               | Get managing cafes                         |       2        |     4      |      2      |     1, 2, 6      |      O      |
+|   9   | /admin/dashboard/:id                           | Get overall summary of a cafe              |       2        |     4      |      2      |     1, 2, 6      | O (partial) |
+|  10   | /cafes/:id/info, /admin/dashboard/:id/info     | Get/edit cafe information                  |       2        |     5      |      2      |     1, 2, 6      | X (delayed) |
 |  11   | /admin/dashboard/:id/ images                   | Add cafe images and choose a main image    |       3        |     5      |      1      |     1, 2, 6      |      X      |
 |  12   | /cafes/:id/menu, /admin/dashboard/:id/menu     | Get/add/edit cafe menu                     |       2        |     5      |      2      |     1, 2, 6      |      X      |
 |  13   | /cafes/:id/review, /admin/dashboard/:id/review | Get/add/delete cafe reviews                |       3        |     5      |      1      |     1, 2, 6      |      X      |
