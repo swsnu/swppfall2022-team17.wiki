@@ -10,8 +10,19 @@
 | 1.1         | 10-29-2022     | modify&add some spec <br> modify sprint plan |
 | 1.2         | 11-12-2022     | modify sprint plan & edit features           |
 | 1.3         | 11-26-2022     | edit features (cafes page)                   |
+| 1.4         | 12-09-2022     | finalize features and pages                  |
+
 
 ## Changelog
+
+### Sprint 5
+- Minor correction for "Create profile page"
+- Suggestion criteria list is removed from "Cafes" page. 
+- Added details of ImageView.
+- Supplemented cafe register acceptance test. 
+- Cafe toggle switch is edited. 
+- Delete business information tab. 
+- Edited the detail of review page. 
 
 ### Sprint 4
 - Added the 'renew' button and its explanation to the 'Cafes' page.
@@ -183,10 +194,10 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 **Scenario**
 
 - When the user accesses the 'Create profile' page, 'Create profile' box appears.
-- 'Create profile' box includes display name field and 'Upload Profile Image' button, 'Create' button with the default profile image.
-- Before the user uploads profile image, 'Upload Profile Image' button shows basic image.
-- When the user click 'Upload Profile Image' button, the user can choose images to upload.
-- After the user upload image, 'Upload Profile Image' button shows uploaded image.
+- 'Create profile' box includes display name field, 'Create' button with the default profile image.
+- Before the user uploads profile image, avatar is been set as default image.
+- When the user clicks the default image, the user can choose images to upload from local.
+- After the user upload image, avatar image transformed into uploaded image.
 - When the user fills in display name field correctly and click 'Create' button, the user is redirected to 'Cafes' page.
 - When the logged in user accesses 'Create profile' page, he or she is able to update own profile. 
 
@@ -206,17 +217,18 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - When the user uploads profile image.
     - Then the new image is shown.
 
-#### 2. 2. Suggested Cafe on a map and the Suggestion Criteria List
+#### 2. 2. Cafes page : User location based cafes 
 
 **Actor**
 
-- User who wants to see the suggested cafe based on their location
+- User who wants to see the cafes based on their location
 
 **Scenario**
 
 - When the user accesses 'Cafes' page, the user's surroundings map and the markers of nearby cafes appear.
-- If the user wants to change the criterion of suggestion, click another option the 'suggestion criteria list'.
-- Suggest criteria are based on the congestion level which is automatically measured or the reviews' type of each cafe. Reviews' types would be defined as 'Good tastes', 'Good service', 'Good mood', 'Crowdedness', etc. chosen by customers who actually have visited the cafe.
+- Cafes registered in *Cago are displayed as red markers and unregistered cafes are displayed as gray markers.
+- When the user clicks the red marker, congestion level and the brief information of the cafe is shown as an overlay.
+- When the user clicks the gray marker, the address of the cafe is shown as an overlay.
 - Users can renew the list of cafes by clicking 'renew' button on the map. If users click the button after changing the center of the map by dragging, the location of the user is changed to the center of the map.
 
 **Acceptance Tests**
@@ -226,10 +238,14 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - And the markers are highlighted if suggested by the criterion chosen by 'suggestion criteria list'.
 
 2.  - Given the signed in user is at the 'Cafes' page.
-    - When the user clicks any button in 'suggestion criteria list'.
-    - Then the highlighted markers change according to the changed criterion.
+    - When the user clicks the red marker
+    - Then the congestion level and the brief information of the cafe is shown.
 
 3.  - Given the signed in user is at the 'Cafes' page.
+    - When the user clicks the gray marker
+    - Then the address of the cafe is shown.
+
+4.  - Given the signed in user is at the 'Cafes' page.
     - When the user drags the map.
     - Then the user can change the location.
     - When the user clicks the 'renew' button.
@@ -243,7 +259,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
-- When the user clicks the cafe marker, an overlay is shown. This overlay includes brief summary of the cafe, such as the cafe name, images, address and phone number, etc.
+- When the user clicks the red marker, an overlay is shown. This overlay includes brief summary of the cafe, such as the cafe name, images, address and phone number, etc.
 - If the user wants to know more detailed information, click the 'more' button to be redirected to the 'Cafe information' page.
 
 **Acceptance Tests**
@@ -259,7 +275,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - The user is redirected to corresponding 'Cafe' page
 
 3.  - Given the overlay is visible.
-    - When the user clicks the outside of the ovrlay.
+    - When the user clicks the outside of the overlay.
     - The overlay is closed.
 
 #### 2. 4. Cafe Information Page
@@ -270,13 +286,18 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
--  When the user accesses the 'Cafe information' page, the user can get information about the cafe consists of cafe introduction, business information, crowdedness, and statistics.
-- 'Statistics' box shows the number of entire orders, the number of reviews, and the number of likes.
+-  When the user accesses the 'Cafe information' page, the user can get information about the cafe consists of cafe images, cafe introduction, and statistics.
+-  Main cafe image is shown and other images can be viewed by using buttons. 
+- 'Statistics' box shows the preference, the number of reviews, and the number of likes.
 
 **Acceptance Tests**
 
 1.  - Given the user is at the 'Cafe information' page.
-    - Then the user should see the cafe images,  introduction, business information, crowdedness, and statistics.
+    - Then the user should see the cafe images, cafe introduction, and statistics.
+
+2.  - Given the user is at the 'Cafe information' page.
+    - When the user clicks the button to see another cafe image.
+    - Then other images appears. 
 
 #### 2. 5. Cafe Review Page
 
@@ -286,23 +307,22 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
-- When the user accesses the 'Cafe review' page, "I like this point: " box, average ratings and a list of reviews appear.
+- When the user accesses the 'Cafe review' page, main preference, average ratings, number of reviews in one section and a list of reviews appear.
 - The user can write reviews by clicking 'Write a Review' button.
-- The user should certify by taking a picture of the receipt.
-- The User can select a certain preference in “I like this point: “ such as 'Good tastes', 'Good service', 'Good mood', etc. These preferences will constitute the cafe suggestion. 
+- The User can select a certain preference in 3 types. 'Tastes', 'Service', 'Mood',  These preferences will constitute the cafe statistics. 
+- The user can grade the rating by 1 to 5. 
 
 **Acceptance Tests**
 
 1.  - Given the user is at the 'Cafe review' page.
-    - Then the user should see the ranking table of “I like this point: “, average ratings of the cafe, reviews, and 'Write a Review' button
+    - Then the user should see the ranking table of main preference, average ratings of the cafe, number of reviews, and 'Write a Review' button
 
 2.  - When the user clicks 'Write a Review' button
-    - A certification window pops up, and the user should upload a picture of receipt
-    - After certification, the user can write a new review
     - If the user clicks the confirm button, the user should see the new review.
     - If the user clicks the cancel button, review is not added.
     - If the user clicks the cancel button after entering some contents, the user should be asked to confirm the discard of contents.
-    - If the user clicks the 'like' button once already clicked, 'like' is deactivated.
+    - If the user clicks the preference between 3 choices, the preference is reflected. 
+    - If the user clicks the rating button from 1 to 5, the rating is reflected.
     - If the user does not confirm, the user should be able to resume writing the review
 
 #### 2. 6. Cafe Menu Page
@@ -360,7 +380,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 **Scenario**
 
 - When *Cago Admin* user clicks the 'register cafe' button in admin dashboard, user is redirected to 'register cafe' page. 
-- User can select one's cafe on the map with an address search box.
+- User can select one's cafe on the map with address input.
 - 'Business information' box requires a set of information as below.
 -  Cafe name, phone number, address, business registration number.
 
@@ -370,10 +390,17 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - When the user clicks the 'Submit' button
     - The user should be redireted to 'Dashboard' page
 
-2.  - Given the user has filled out any fields improperly
+2.  - Given the user didn't add the cafe by address.
     - When the user clicks the 'Submit' button
-    - The user should see the following alert message: 'You can't add this business. Some information looks wrong.'
-    - Then the user should remain in 'Add Business Information' page
+    - Then the submit button does not work. 
+
+3.  - Given the user input the business registration number improperly.
+    - When the user clicks the 'Submit' button
+    - Then the alert message "Ensure this value is less than or equal to 9999999999." appears.
+
+4.  - Given the user input the phone number improperly.
+    - When the user clicks the 'Submit' button
+    - Then the alert message "The phone number entered is not valid." appears.
 
 #### 3. 2. Cafe Open/Closed Toggle Switch
 
@@ -383,17 +410,17 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
-- Default value is 'off', which means the cafe is open.
-- If the user wants to close the cafe temporarily, toggle the switch to 'on'.
-- If the user wants to re-open the cafe, just toggle the switch to 'off'.
+- Default value is 'now open', which means the cafe is open.
+- If the user wants to close the cafe temporarily, click the switch to 'in ready'.
+- If the user wants to re-open the cafe, just click the switch to 'now open'.
 
 **Acceptance Tests**
 
-1.  - When the user toggle the switch to 'on'.
-    - Then the cafe is closed and the user should see the 'closed' mark.
+1.  - When the user clicks the switch to 'in ready'.
+    - Then the cafe is closed and the user should see the 'in ready' mark.
 
-2.  - When the user toggle the switch to 'off'.
-    - Then the cafe is open and the user should not see the 'closed' mark.
+2.  - When the user clicks the switch to 'now open'.
+    - Then the cafe is open and the user should see the 'now open' mark.
 
 #### 3. 3. Cafe Management Dashboard
 
@@ -403,24 +430,24 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 **Scenario**
 
-- There are 5 links in dashboard: cafe information, reviews, board, menu,pictures.
+- There are 5 sections in dashboard: cafe images, information, menu, reviews, and board. 
 - When the user clicks each link, the user is redirected to the corresponding page.
 
 **Acceptance Tests**
 
-1.  - When the user click the 'cafe information' button.
+1.  - When the user click the 'cafe information detail' button.
     - Then the user is redirected to the 'Admin cafe information' page.
 
-2.  - When the user click the 'cafe reviews' button.
+2.  - When the user click the 'cafe reviews detail' button.
     - Then the user is redirected to the 'Admin cafe reviews' page.
 
-3.  - When the user click the 'cafe board' button.
+3.  - When the user click the 'cafe board detail' button.
     - Then the user is redirected to the 'Admin cafe board' page.
 
-4.  - When the user click the 'cafe menu' button.
+4.  - When the user click the 'cafe menu detail' button.
     - Then the user is redirected to the 'Admin cafe menu' page.
 
-5.  - When the user click the 'cafe images' button.
+5.  - When the user click the 'cafe images detail' button.
     - Then the user is redirected to 'Admin cafe images' page.
 
 #### 3. 4. Show the Preview of Cafe Information
@@ -431,9 +458,9 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     
 **Scenario**
 
-- When the user accesses the 'Admin cafe information' page, 'Cafe introduction' box, 'Business information' box, and 'Cafe statistics' box appear.
-- If the user wants to write or edit the cafe introduction or business information, click the 'edit' button.
-- 'Cafe statistics' box shows the number of entire orders, the number of entire reviews, and the number of likes. These are not modified by the users.
+- When the user accesses the 'Admin cafe information' page, 'Cafe images' box, 'Cafe introduction' box, and 'Cafe statistics' box appear.
+- If the user wants to write or edit the cafe introduction, click the 'edit' button.
+- 'Cafe statistics' box shows the preference, the number of entire reviews, and the number of likes. These can't be modified by the *Cago Admin* users.
 
 #### 3. 5. Edit Cafe Introduction
 
@@ -460,56 +487,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - And the user clicks cancel button. 
     - Then the introduction should not be modified.
 
-#### 3. 6. Edit Business Information
-
-**Actor**
-
-- *Cago Admin* user who wants to edit the business information
-
-**Scenario**
-
-- There are some parts showing the name of the cafe, business hours, day-off, phone number, business address, name of representative, business registration number.
-- Users can edit business hours, day-off and phone number by clicking the edit button of each part.
-
-**Acceptance Tests**
-
-1.  - Given the user is at the 'Admin cafe information' page.
-    - When the user clicks the button to modify the business hours.
-    - And the user set the new business hours.
-    - And the user clicks confirm button. 
-    - Then the business hours should be modified and the user should see the new one.
-
-2.  - Given the user is at the 'Admin cafe information' page.
-    - When the user clicks the button to modify the business hours.
-    - And the user set the new business hours.
-    - And the user clicks cancel button. 
-    - Then the business hours should not be modified.
-
-3.  - Given the user is at the 'Admin cafe information' page.
-    - When the user clicks the button to modify the day-off.
-    - And the user set the new day-off.
-    - And the user clicks confirm button. 
-    - Then the day-off should be modified and the user should see the new one.
-
-4.  - Given the user is at the 'Admin cafe information' page.
-    - When the user clicks the button to modify the day-off.
-    - And the user set the new day-off.
-    - And the user clicks cancel button. 
-    - Then the day-off should not be modified.
-
-5.  - Given the user is at the 'Admin cafe information' page.
-    - When the user clicks the button to modify the phone number.
-    - And the user set the new phone number.
-    - And the user clicks confirm button. 
-    - Then the phone number should be modified and the user should see the new one.
-
-6.  - Given the user is at the 'Admin cafe information' page.
-    - When the user clicks the button to modify the phone number.
-    - And the user set the new phone number.
-    - And the user clicks cancel button. 
-    - Then the phone number should not be modified.
-
-#### 3. 7. Edit Menu
+#### 3. 6. Edit Menu
 
 **Actor**
 
@@ -537,7 +515,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - When the user fill in the form to edit a menu and submit.
     - Then the menu is updated.
 
-#### 3. 8. Show Entire Reviews 
+#### 3. 7. Show Entire Reviews 
 
 **Actor**
 
@@ -547,7 +525,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 
 - When the user accesses the 'Admin cafe reviews' page, 'I like this point:' box, average ratings and review list box appear.
 
-#### 3. 9. Show Admin Cafe Board Page and Post/Edit/Delete Cafe Articles
+#### 3. 8. Show Admin Cafe Board Page and Post/Edit/Delete Cafe Articles
 
 **Actor**
 
@@ -577,7 +555,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - When the user clicks 'delete' button of an article.
     - Then the arcicle should be disappeared. 
 
-#### 3. 10. Leave Comments to Articles
+#### 3. 9. Leave Comments to Articles
 
 **Actor**
 
@@ -603,7 +581,7 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - When the user clicks the 'Confirm' button.
     - Then the user should see the new comment.
 
-#### 3. 11. Managing cafe Images.
+#### 3. 10. Managing cafe Images.
 
 **Actor**
 
@@ -612,7 +590,6 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
 **Scenario**
 - The user can accesses to picture uploading modal from admin management dashboard page.
 - The user can add images of cafe by 'add' button.
-- The user can update or delete existing images.
 - The user can select main image by clicking 'choose as a main image' button.
 
 1.  - Given the user is at the managing cafe images page.
@@ -620,10 +597,6 @@ However, *Review Duck* mainly focuses on customer experience, which means that t
     - Then user should be able to upload an image.
 
 2.  - Given the images already displayed in the current page.
-    - When the user clicks 'delete' button.
-    - Then the image disappears from the page. 
-
-3.  - Given the images already displayed in the current page.
     - When the user clicks 'choose as a main image' button.
     - Then the image would be the main image of the cafe.
 
